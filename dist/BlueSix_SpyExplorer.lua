@@ -2739,6 +2739,8 @@ do
 		Highlight = { "Enabled", "Adornee", "FillColor", "FillTransparency", "OutlineColor", "OutlineTransparency" },
 		ProximityPrompt = { "Enabled", "ActionText", "ObjectText", "MaxActivationDistance", "HoldDuration" },
 		ClickDetector = { "MaxActivationDistance" },
+		Animation = { "AnimationId" },
+		AnimationTrack = { "Animation", "Length", "IsPlaying", "Looped", "Priority", "Speed" },
 	}
 	local SUPER = {
 		Part = "BasePart", MeshPart = "BasePart", UnionOperation = "BasePart", TrussPart = "BasePart", WedgePart = "BasePart",
@@ -2753,6 +2755,7 @@ do
 	}
 	local PROP_CAT = {
 		Name = "IDENTITY", ClassName = "IDENTITY", Parent = "IDENTITY", Archivable = "IDENTITY",
+		AnimationId = "IDENTITY",
 		UserId = "IDENTITY", DisplayName = "IDENTITY", Team = "IDENTITY", AccountAge = "IDENTITY",
 		Position = "TRANSFORM", Orientation = "TRANSFORM", Size = "TRANSFORM", CFrame = "TRANSFORM",
 		WorldPivot = "TRANSFORM", AnchorPoint = "TRANSFORM", StudsOffset = "TRANSFORM", Grip = "TRANSFORM",
@@ -3744,11 +3747,24 @@ do
 								end)
 								boxX = 0.52
 							end
+							local boxRightPad = 6
+							if pName == "AnimationId" and not conflict then
+								boxRightPad = 58
+								local copyIdBtn = App.MakePill(row, "CopyAnimIdBtn", "Copy ID", UDim2.new(1, -54, 0, 3), UDim2.fromOffset(48, 20), function()
+									local numId = E.ExtractAnimId(val)
+									if numId ~= "" then
+										App.CopyText(numId, "Animation ID (" .. numId .. ")")
+									else
+										UI:Notify({ Title = "Animation ID", Content = "AnimationId is empty", Duration = 2 })
+									end
+								end, 0.85, 6)
+								copyIdBtn.TextSize = 9
+							end
 							local box = Instance.new("TextBox")
 							box.Name = "ValBox"
 							box.BackgroundTransparency = 1; box.ClearTextOnFocus = false
 							box.TextEditable = not READONLY[pName]
-							box.Position = UDim2.new(boxX, 0, 0, 0); box.Size = UDim2.new(1 - boxX, -6, 1, 0)
+							box.Position = UDim2.new(boxX, 0, 0, 0); box.Size = UDim2.new(1 - boxX, -boxRightPad, 1, 0)
 							box.Font = Enum.Font.RobotoMono; box.TextSize = 10; box.TextXAlignment = Enum.TextXAlignment.Right
 							box.TextColor3 = READONLY[pName] and UI.Theme.SubText or UI.Theme.Text
 							box.Text = conflict and "—" or fmtPropVal(val); box.ZIndex = 5; box.Parent = row
@@ -3973,8 +3989,85 @@ do
 		E.PropRows[#E.PropRows + 1] = info
 	end
 
+	function E.ExtractAnimId(raw)
+		local s = tostring(raw or "")
+		local digits = s:match("(%d+)")
+		if digits and digits ~= "" then
+			return digits, ("rbxassetid://" .. digits), s
+		end
+		return s, s, s
+	end
+
+	function E.GetPlayingAnimIds(obj)
+		local out, seen = {}, {}
+		local function scanHolder(holder)
+			local okT, tracks = pcall(function() return holder:GetPlayingAnimationTracks() end)
+			if not (okT and type(tracks) == "table") then return end
+			for _, tr in ipairs(tracks) do
+				local anim = safeProp(tr, "Animation", nil)
+				local raw = anim and tostring(safeProp(anim, "AnimationId", "")) or ""
+				if raw ~= "" then
+					local numId, uri = E.ExtractAnimId(raw)
+					local nm = tostring(safeProp(anim or tr, "Name", "Animation"))
+					local k = nm .. "|" .. numId
+					if not seen[k] then
+						seen[k] = true
+						out[#out + 1] = { Name = nm, NumId = numId, Uri = uri, Raw = raw }
+					end
+				end
+			end
+		end
+		local cls = tostring(safeProp(obj, "ClassName", ""))
+		if cls == "Animator" or cls == "Humanoid" then
+			scanHolder(obj)
+		elseif cls == "Model" then
+			local okD, desc = pcall(function() return obj:GetDescendants() end)
+			if okD and type(desc) == "table" then
+				local hum = nil
+				local foundAnimator = false
+				for _, d in ipairs(desc) do
+					local dc = safeProp(d, "ClassName", "")
+					if dc == "Animator" then scanHolder(d); foundAnimator = true; break
+					elseif dc == "Humanoid" and not hum then hum = d end
+				end
+				if not foundAnimator and hum then scanHolder(hum) end
+			end
+		end
+		return out
+	end
+
+	local function copyPlayingAnims(obj)
+		local list = E.GetPlayingAnimIds(obj)
+		if #list == 0 then
+			UI:Notify({ Title = "Animation IDs", Content = "No playing animations found", Duration = 2 })
+			return 0
+		end
+		local lines = {}
+		for _, it in ipairs(list) do
+			lines[#lines + 1] = ("%s: %s (%s)"):format(it.Name, it.NumId, it.Uri)
+		end
+		App.CopyText(table.concat(lines, "\n"), (#list) .. " Animation ID(s)")
+		return #list
+	end
+
 	local function renderActionsTab(obj, cls, rerender)
 		local topActs = {}
+		if cls == "Animation" then
+			local rawId = tostring(safeProp(obj, "AnimationId", ""))
+			local numId, uri = E.ExtractAnimId(rawId)
+			topActs[#topActs + 1] = { "cls_anim", "Copy Animation ID" .. (numId ~= "" and (" (" .. numId .. ")") or ""), function()
+				if numId ~= "" then App.CopyText(numId, "Animation ID")
+				else UI:Notify({ Title = "Animation ID", Content = "AnimationId is empty", Duration = 2 }) end
+			end, Color3.fromRGB(251, 113, 133) }
+			topActs[#topActs + 1] = { "act_copy", "Copy rbxassetid:// URI", function()
+				if uri ~= "" then App.CopyText(uri, "Animation URI")
+				else UI:Notify({ Title = "Animation ID", Content = "AnimationId is empty", Duration = 2 }) end
+			end }
+		elseif cls == "Animator" or cls == "Humanoid" or (cls == "Model" and #E.GetPlayingAnimIds(obj) > 0) then
+			topActs[#topActs + 1] = { "cls_anim", "Copy Playing Animation IDs", function()
+				copyPlayingAnims(obj)
+			end, Color3.fromRGB(251, 113, 133) }
+		end
 		if cls == "RemoteEvent" or cls == "RemoteFunction" or cls == "UnreliableRemoteEvent" then
 			topActs[#topActs + 1] = { "spy_tab", "Open in Remote Spy", function()
 				App.Spy.RegisterRemote(obj); App.Window:SelectTab(App.Tabs.Spy)
@@ -4660,6 +4753,29 @@ do
 		end
 		if isScript then
 			items[#items + 1] = { "act_code", "View Script", function() E.InspectorTab = "Script"; if E.OnSelectedChanged then E.OnSelectedChanged() end end }
+		end
+		if cls == "Animation" then
+			local rawId = tostring(safeProp(obj, "AnimationId", ""))
+			local numId, uri = E.ExtractAnimId(rawId)
+			items[#items + 1] = { "cls_anim", "Copy Anim ID", function()
+				if numId ~= "" then App.CopyText(numId, "Animation ID")
+				else UI:Notify({ Title = "Animation ID", Content = "AnimationId is empty", Duration = 2 }) end
+			end, Color3.fromRGB(251, 113, 133) }
+			items[#items + 1] = { "act_copy", "Copy Anim URI", function()
+				if uri ~= "" then App.CopyText(uri, "Animation URI")
+				else UI:Notify({ Title = "Animation ID", Content = "AnimationId is empty", Duration = 2 }) end
+			end }
+		elseif cls == "Animator" or cls == "Humanoid" or (cls == "Model" and #E.GetPlayingAnimIds(obj) > 0) then
+			items[#items + 1] = { "cls_anim", "Copy Playing Anim IDs", function()
+				local list = E.GetPlayingAnimIds(obj)
+				if #list == 0 then
+					UI:Notify({ Title = "Animation IDs", Content = "No playing animations found", Duration = 2 })
+					return
+				end
+				local lines = {}
+				for _, it in ipairs(list) do lines[#lines + 1] = ("%s: %s (%s)"):format(it.Name, it.NumId, it.Uri) end
+				App.CopyText(table.concat(lines, "\n"), (#list) .. " Animation ID(s)")
+			end, Color3.fromRGB(251, 113, 133) }
 		end
 		items[#items + 1] = { "act_save", "Save Instance (.rbxm)", function() E.SaveInstance(obj) end }
 		items[#items + 1] = { "act_trash", "Delete (Del)", function() E.DeleteSelected() end, Color3.fromRGB(248, 113, 113) }
