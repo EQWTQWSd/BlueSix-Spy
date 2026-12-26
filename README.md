@@ -18,11 +18,15 @@ local BlueSixSpy = loadstring(game:HttpGet("https://raw.githubusercontent.com/EQ
   - Outgoing (`__namecall` + direct `FireServer` / `InvokeServer`), Incoming (`OnClientEvent`), and optional Bindables
   - Per-remote & per-argument Ignore / Block rules, return value capture, `Replay`, `Save`, and `hookmetamethod` snippet generator
   - 5 Inspector sub-tabs: `Script` | `Args` (interactive tree with nested table expand & `Instance` jump) | `Hook` | `Caller` (stack, constants, upvalues, `Decompile`) | `Info`
-- **Workspace Explorer v3**
+- **Workspace Explorer v4 (Dex-Grade)**
   - Deduplicated root services with `compareinstances` support
-  - Virtualized 30-row hierarchy tree with **54 embedded monochrome icons**, child counts, disclosure icons, hover & double-click expand
+  - Virtualized 30-row hierarchy tree with **55 embedded monochrome icons**, child counts, disclosure icons, hover & double-click expand
+  - **3D Click-to-Select (`Pick`)**: raycast hover highlight + click any 3D object (`Shift` selects parent `Model`, `Ctrl` multi-picks, `RMB`/`Esc` cancels)
+  - **Multi-Selection (`Ctrl+Click` / `Shift+Click`)**: multi-object 3D highlight & batch property editing (shows `—` on conflicting values)
+  - **Right-Click Context Menu & Shortcuts**: `Copy (Ctrl+C)`, `Cut (Ctrl+X)`, `Paste Into (Ctrl+V)`, `Duplicate (Ctrl+D)`, `Rename (F2)`, `Group (Ctrl+G)`, `Ungroup (Ctrl+U)`, `Clear Children`, `Delete (Del)`
+  - **SaveInstance (`.rbxlx` / `.rbxm`)**: save full place or selected Model/Instance via `saveinstance()`
   - Advanced search (`name`, `is:Class`, `prop:X<1`, `attr:Key`, `tag:Tag`), breadcrumb bar, `Me` / `Char` quick-jumps, and 3D `Highlight` toggle
-  - 5 Inspector sub-tabs: `Props` (categorized, `API` dump loader, `Hidden` toggle, `Instance` jumps) | `Attrs` (typed attributes + `CollectionService` tags add/remove) | `Events` (`getconnections` + children breakdown) | `Script` (stats + `Require`) | `Actions` (2-column grid)
+  - 5 Inspector sub-tabs: `Props` (categorized, expandable `Vector3`/`CFrame`/`UDim2`/`Color3` sub-props, interactive **ColorPicker** popup, searchable **Enum Dropdown**, `API` dump loader, `Hidden` toggle, `Instance` jumps) | `Attrs` (typed attributes + `CollectionService` tags add/remove) | `Events` (`getconnections` + children breakdown) | `Script` (stats + `Require`) | `Actions` (2-column grid)
 - **Live Scanner**
   - Scan `Remotes`, `Scripts`, `Nil` instances, and GC `Constants` with one-click jump to Spy / Explorer
 - **Dockable, Resizable BlueSix HUDs & Base UI Resizer**

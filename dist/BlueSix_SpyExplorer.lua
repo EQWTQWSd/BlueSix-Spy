@@ -9,6 +9,7 @@ local SPY_ICONS, SPY_ICON_VER = {
 	["act_live"] = "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAC4klEQVR4nO2Z4XEaMRCFXzz5H1JBzhUEVxCV4BJIBTYVBFcAqQDcAanAlw5wBSYVABWQ3UFkLh6tDq0WPGPpm7kRo73T7j5Jd5K4QuFcoXCqACicKgAKpwqAwqkCoHCqACicKgAKpwqAwqkCwIj9fn9H15O/7mDMudr/CAMooHsqpp0qR3UfiBkMOGf72SOAArnF/8EduYUdobam3ncWWQJQAEMq5ng75j4GNbkjgJMfCLYF7FgK9ex7igzUApDyIyok9R9pfi5ghJ/rj4LZ+Vh0bUMJOX2hogmYningrGEp+OPebun6GjCvyec1FKgE8IqH5v6OriEFs+55npPhRJyvanEQbtvzXEPFi2D+rhl12ikgvX1nseQ5cbp4zm5wSHriL/69YZsXJ4hv+wFpMUXRjoB9oJp7v5F6sfPF6JseKxx6cyW0wwJtAqYtPfMZiSSPgMi3t40kz0Gfkjz8PXNpJHgfvwKmgWZdoJkCUhLLyDMTnJZ818d9xL6MPJeE5WYoNmQ1a/cfEdsaRmgEcKFKac5C0StHSDyHsK8WRr4usR120JOa0CDx/noecAkBWuhZJd6/TbxfJUAbqozsylKT+Ic016V3g8aX5QgICuC/2z+RzkPE1sAIjQCSyrFFyISuZ5wO3zuL2CVfySNAuxTmXv30qprrrnuWwguEd3NdOPmRYim8o2cu9hVoA3XsXFy9+YQc4kObbS6ypkDERwsF1tth7v2bvu2wb8Ohsx2OLG66zzQw3g7nHIisqfgSMK0okBsY44f+E8Iv2z/ks4GCnK/ARKgfUrDnOCjlc4RhYiy9qEcAQ4m2VHwTzOMz/i/Q5Tf5cVCSuw7gwHaCLXlvHkFqa4f4trmXLAH823qEt2PU88XoJXslSAEsqRgHTAvYEToAGXvfWZj8N8hz3R8THofq0vp/gUD7Ju+XrJfge6CeB6BwqgAonCoACqcKgMKpAqBwqgAonCoACqcKgML5CxcwEZGQ9cchAAAAAElFTkSuQmCC",
 	["act_mute"] = "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADUUlEQVR4nO2a7XHTQBCGXwf+MkkHiAIYTAWRK8DpwDQASQURFRgqMKmAQAO4g4QZ/sdUABl+M2bXWmUU+b4snaTTnJ6ZG33cSfG+t3e7d8oRIucIkTMKgMgZBUDkjAIgckYBEDmjAOiY7XZ7QmWKQOhUADJ8SYffVG7o/C4EISboAO51OnyhklaqNpPJ5AV6pHUPkF6+w77xTNK3F7QqABn3ng43VE4MzUx1rfMULSAuz+N9gcDxLoC49IpKMDO9Ca8CkPFz5Mb36taH4G0OkBDHM/1gjGcaCyCJzXc6Pbc0/YEAMQ4BGc+XMPfq1FJ/T4WHRkrlFQJDKwAZn9CBe7aJS3OvzynZ2dD7UtREnj1FnjhdOT6T0OGNXH7l36BqZ/IA7rUmxl/RH12gIWQID61l5XpG7/5jeIa9stx5Gd3jZ26rbU1zQF3j2eXf+jBeWFaud8ZJrrGHwnjIeaZq7zsT/EUlJeM/wwOGNFkpgsb4AqVgdfIAHtcq99tQOTe55qGwy5JRLOpzRXUhwm44WIxnblU36wjARq7RHTwXrakcK+oKEd7R8Rv0xnOnZaqK4HeEZOJKkc8tKmw9z8anOs8cxJaYgwhPNPeNxjOD2RN0EKGK1XhmUJuiJRH+Wpr+hIPxTCv7AQGwdW04KA8ohbpnlqYvYUiWygxGAIc4X8WYMRYMQgAH4/9p7ltFCF4AB+N5tp/BkifoRKgzCS7pZbpU+MJnKiyYdpkeQp0smdfQZ4wZFJs2dQSYGupS+iFnqmVnHaT3E031ozgv64YUZhH28D0EEuSfvRbwgEFIZZJjSZYOToWbuPKKRFi5hCEHLirXxgxPIwKfZ6r2piFwLQ8dox4LKlMZEhvUhJ79SO8ojNq47DXIcGCXn8uta91vMH4clZdksG+KmkTinjpDbsClon7W8fL6EY2/Doubs7ecWppyL6omol4FaDwJ8likktLpJ0vTKQLEWxQgETjGsqu7LleDwGsYJBF4KKQI9CuQCu+pcCkMOX3A6JtW1gIyLyywH8ODo9XFEMdwOrxGwPNCl/8kpQqV9ySSj2yxNp0sh0uh8kPp9u4rEnqmEw8oI96Q+FoxNqVzAUJj/F9hRM4oACJnFACRMwqAyBkFQOT8Bw5mO34/CglUAAAAAElFTkSuQmCC",
 	["act_pause"] = "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABNUlEQVR4nO2awU3DQBBFn1MBHVACLTid0AF0QFIB6QBKoIM4FSBKoALowMwKn5xEGWf3Ev3/pNEe/D07elF8mhXirBDHAhDHAhDHAhDHAhDHAhCniYBxHO+i3qJ+xmM+o55YSHlnendOueO13EkDOhoQw+zj6C/Etl3Xbcj1K7mXC7Eh+q2ppFpADNvHsc9kY+DUfeVnJsc6Wg5U0OIv0GeDk6zqzDV3n8MfQcSxAMSxAMSxAMSxAMSxAMSxAMSxAMSxAMSxAMSxAMSxAMSxAMSxAMSxAMSxAMSxAOoZssHMOsvClZcl2ZNUC5gGPiSiW/Jksofa/aBCqy2xsrK2439n5372+CvqPYbdsYDo+RzHY9TD7NF31EfUJnr+UkkTAbeMP4KIYwGIYwGIYwGIYwGIIy/gDx2HcfGOT2C0AAAAAElFTkSuQmCC",
+	["act_pick"] = "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAECElEQVR4nO2b63EaMRDH/+fxdycV+FJBcAU+V2BcQY4KwBWEVGBcAbgC4wpyrgBcQc4VBCogu3NiDFjS6fRAZO5+MztHJFmPlbRaPXKGlnOGltN6BZwjIpvNJuVvkiQlIhFlBFDDv5D8pp9/WPg3hyECsabAmCTb+Xcmwo5OrCnQMwwLTrcKoOV0CkDL6RwhxOHCMCw4CY4AOTm3qNb6Pklak7wkmZMU5CG+IDBBFUAN/0GfCYmtl7ciGZEinhCIIAqghnNPP6C+t00pSe5JEXN4xrsCqPFT+uQIw4SUcA+PeFOA2Mw8Y9/HD0FBckeKWMEDXhQgGs+7OxN//g1VI7gBpQhLUdmJjOS7QR5LkhsfSvClAG58pkmyRmUMZ3V7f3FGkJOMoF8a55TXHRxxVoDBnH8kGTftLTGqxiRDXd6U7wgOOClAWPtnTZIBVXAGtzJy+kw1Se5cVgdXBfCJTqqIvqKKLeEBKodty0IRXVI532CJ9V5A9EyqiB74ajwj8hooolNRF7u8YQkV+hdyD895XmrKZEMqswkrKvMrLLBSgGbus7VPfa3RknJZ4SXkqwMviwUaYjsFMkX4JFTjGZH3RBHdhwW2CrhVhM9gAG+SSBabDxZi42TCDM3qpMV2CmwkwW/UQ7WeYI3fwI7SwCAPNoqfPEb628btOZdkzvPsJ9RurWprW7sWC2uda5LklObVwHcoIFEAjyRULrYMVtqvwykqOxEKuaEZGqaZ1aRRNVI3AjMRf7MbuGcDhB+ewY7SIE3PU5oSdmTb+8gtUS9HI7E3evZGgNipvcKO1CDNm6c0Kex4NbEBvJ6OoR6KF4o4lXHchdfwqUGaOlRlsaFba+LGh4E+l8ElaffK4G9n9FGt+U+UR476PNjaf+oEm2XQ1hF6l4T1Dg2MDNFAXut3hzr/Hhg2PoV8BL7DAlsFqNb8HAbwOs9OU/JBr8G5QY5mddJiq4BCET4M+dJD5K3yJY6nAHECIzM222OsUIwhN4Brm50g43I5OlKED10OKFSIPIcN61KL65FYSZ9LRfSxjsTeqZwUlrhej+s0v/AxEkQeC9jVoRYnBQhboLu4nFIDHmwMo3hKx/eLOsfpMXG8L/R1MVLQ51qTZHuS82R4McKOEvesTnEvlFcfjvi8Gitgfq3FaVVXYya7QXacspO5GmOEEng4XiMs/Ggi93X26O2NEFeIJEN1FRYKnvN9nwevIR9I8Jy/hB/Yzx8l/8MDiV3EEsaKsH0Axd7mKHG8X9RxrEdSGapzBpa6UcG9zT09t3Vvm3AUBRyi2M8bnSf4JtaZ4NowLDjdU1m0nE4BaDmdAhCHpWFYcGL5AYcbJ76N8urjmxJFAVtO4T9ORlXAKdAZQbScf4v3e1+obf/HAAAAAElFTkSuQmCC",
 	["act_play"] = "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAByklEQVR4nO2a0U3DMBCG/1QM0BEyQkcpG2QDwgZsAEwAGxQmYARgAsIGZYJwVpBAfeCU2j7f+fxJ95BKefCv85fk6g2cs4FzWgBwTgsAzmkBwDktADgnSQDzPA9UL1QPVD0M0SGSnwV//PnpSHXTdd09DJCiA/qT6y3VHQXzSrWDcnI6ICw+hHBLtYVSJCQ4YgliD4VIPQV6qgOFcNAmSenHYOiC0A1XUEKJ9wBVkiz5IqRCkhreBItKUsurcI9CktT2LSAuSY0fQ6KS1Pw1KCJJC5/DWSVpZR7QI5MkrQ1EkkvS4kQoqSQtj8SSSLKGmWCUJGsZivb4leSqbqhtKhy6YFhzg/ux+AXq4pnqcc0NtXTAJ9UljeL3VMc1N9YQQPj/YUcLf8IZWN4C71QDLfwNEVjsgC+qa1r4LnbxAWsdECQ30sInJMJKAEFy47n7/D8sbIEoyXFo7oAkkuPQ2AFJJcehrQOSS45DSwDZJMehYQtklRxHyQ4QkRxHiQ4QlRyHdAeIS45DKoBikuOQ2AJFJceRswNUSI4jRQdMJ9eqJMcRfVI0EI7KYpnGTlhOiU4wQpIALNNOi8M5LQA4pwUA57QA4Bz3AXwD4P6+XIQXGYwAAAAASUVORK5CYII=",
 	["act_refresh"] = "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEA0lEQVR4nO2bT1LbMBTGvzAs2LVdtTvcE9Ab1JwAuu8M4QQJNwgnIJygzrKrwglITlA4Qc0NYMeCmfQ9/Dw1qWRJ1p8Azm/mjWcsx5Y+Pcmy3ssWes4Wes5GAPSc3guwjQQsl8v3dNgjy1bsCxmXzeXSUuxyMBhcIwEDRIQazg0ckR2iaqgLd2QXZHMSY4ZIBBdAevuAbIyqh0NQkhVk5yTGHQISVABqPPf0D7j3ti3c+CmJcIpABBGAGp7R4QyVq6dgTvYthDd4C+DZ6zeoepWHyju4wb9jEeZ4Xp8jVBPsYrVMhZcA9LAhqsbbsEA1jkuya1XvyaSZix3AjmO6VyG//43n884JlU3bftxZAMvG36NqNI/bEm73Z48ai5m841iO/9WHntvaxk4CiNv/Mlx2Ss+eIAD0PBbhzHDZJdRes982FJwFkAmPXU035nlcD0MvZGR4FKgWVCoeyHYU51sFcFoKi1tyz+saz+M8j7GKk3vmqHpaxQ464Pot0La4mVEl89ALlSZy7yEqLwuCtQDi+iNN8Q1VbogEiAg5Aong4gETqF2fZ/pUC6AnRIRDebYXVgJI7x9piseur7gQyDMn8MTWA8aa87f1ImQdyCJnAQ9sBfiqOT/G+pnCA6MA4v6qmZ97/wJrRupwi47YeIBuglt74xsU6IiPAAVeDp07w0aAXcW5+1R7djZIXR7QAZtN0UxxLlrjG9/zrui+BVrZNlQm0xRFWe4qvuejY/KATHM+uAfI/kKMxn9qK0wSF7AkQxyWbYWmSbBEOuYIzyNNkD/bLmgVoGWNnyMwsmlxgnA8kn03XWTcEaKxqXKhkir8GZGgR+bw46Op52tsBJhD/S3wIebmRypsFkK6GT/HG8BGgLnmfNJNkFjYDIGMDn80xa9+GBg9QN4Eup3Yl7Af4IXthkihOT+SrfJXi5UALZsO3HivHZl147IrXGjOH8k6/lXiFBqjhvIrURWa4olwP9UegQy7OkaxsAmD63AVIKfDlaY4iQgSI+Q6NOee4667006hMVH6XFPMFbqKORzk3quNZ0yRYy1dosN1Wttey2U8MZ6GWiM0XH6iu8aUB6D9HTpgKcJTQhM8M7skF4F7OGu5jOeBHB3wyRBhEUqYszdqIWa2ITRZfdapdpnhcg6SHnYNz/nmCNl4QpNS7LpxrMnxL3vUdmuMG+8Vkg+VJsc9PEJaZiFC8sESJWWsFnBPd3OFQ+LjUEHZYNnislzOyIJlcSrge2chI9JRkqVlEuMJjL1iF37wNwiLOx1EyEOImi3OyNBg44nNdrLkmH9JdhE7Ah1dgCby1qhn+HyluESVQZrke6ImqQAvkc1/htBzNgKg52wEQM/ZCICe03sB/gKTVT8xzztjFgAAAABJRU5ErkJggg==",
 	["act_resize"] = "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACC0lEQVR4nO2aPU7DQBBGP0ccIAVFJBoKDgA3ICeAGxAk7oG5ATdAHCAQOjquQEtHAVKKFMkJwizZhDTY68k4M9bsk1aO19vsy87sj92Dc3pwThYA52QBcE4WAOdkAXBOFgDnuBdwACbL5fKJLsN4O6PyhebMqdwVRfEOJQowoM4/0+USMgQJZyThEwpwQ+AccvQhJ7MxOQmCxwxyLKhMoAQ3CX5TOalpM6XyUdMmxH+pFf8B9iyQwIDKK3XuGoZpOweMaMZ4gGH2kQRNS5AUMK14ZlaCpICQ8B4rnpuUIBoClPBG6JgE8RzQNQmtJMEuSWhtFuiKhFanwS5IaH0dYF1Cm0vhDUECdTL8vPqnye/zJstman9Ml4t4+8LdT3AFzBPrNkhKoHandHnD6iwhUFLdkHOyxA2BEqtt7JpFrKtEMBxK/HUe8XcJBqwREEzHf2F9kjNJHYJCI6GfWFcLOwfEDt+DQRs5gYvakZiV2UH1TNCCBPVDUW0JJk6FNSWYORbXkrCXlWAqqbODJKYEBFIkoPr4rREm3wwlhMMAQph9NZYgQQTT7wb3IUE1B8T9xC3q1/Eh5sWG/TZqAuJ+fntLuytHYKA5AsJOUqrzgUMwyN8HQI/wTcACcozBgPWNkBQxCZbghUKI+fWwH9OMcQMGqgIskHMAnJMFwDlZAJyTBcA5WQCckwXAOT/I078XZH/shQAAAABJRU5ErkJggg==",
@@ -55,7 +56,7 @@ local SPY_ICONS, SPY_ICON_VER = {
 	["exp_tab"] = "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADhklEQVR4nO2bQW7UMBSG/6nYtwsWSCyaBYvuZjgBYceuRRyAcALKCTqcoNM1C+AAiHIC0hPQ7rojs0BigUTnBMN7xFONPM+JE9uJpeSTrKmcNI5/28/2n2QPA2cPA2cUAANn8AI8qDthvV4f0M9rSjNKCdpRULqm9HkymdwhIiZVB6nyKf18RPuK6xSU3pAIOSLBKICq/HeE4XksIogCqG7/A/5aXqeg9DSG4WAKghnCVR7q2hkiwBQEZ4b8Fcpg1gS+1r4hv3dMAiRC3oq67AFaQEOKu/q+RRmd02Qd0LTlff1vUMaVIAbOKAAGTu1eYIt9tOcQkdJEgBlNZ7wvKLR8nhqP1N+3lPTVXQJ5yotiU2QSIKf0TMjPUM0L2BPF1GiKAZcIy6qDMqwQBaAVH7fOO4RjrsronTo/YEE/b+GXC6r8Kcxl8h5hCrelck5pSeUUdSdO6k5QvsAcckxowhXKls8N5XDFOcj63CRxA76v2nbXCrCNusntDdE5dm9YHz53dd2drnuCsvKtNls1FKjwHhoJoEM3nmO3Z1xRYSksUebLT4Sp/IZLuqeX0oEYVoLcTUNWnjlRvWyHGAQ4RjekUmaTlaB3VPeXWv9/wEQ7+HpfhXwxuIYQYEoVs3WTTV0/d3GNqXwW0GrWchXgsZDHlUrhRuiYcI+rAA8RhiN0xGiIwI0/CMMtOsJ1CPyi9ETL4xXXDexgk0WKzp15BSFmgRvblaCaBv8Kh44bzCQ6fE3rfUuv6wBen1NF2RvQ7TbuFTn8Iu5HYgiCXRkjuZQZgwDsDawQlm/U20ShexdAbVMzhBNhiQovM4p1gGqdlNJv+OULpVmVIRKFAGo2YEPkEfzyitJZ1QmxrAR5yvNphW1zSgIbPcjeBaCbmyP8yxLnys7bYUiGiOgI9boQUkgtwzPCAu1IUL7XaFNOEAEOqbudWZ6bGPIXFLnnaImy8vUHsqLHEEKABO3tLF8UsHwiHcMQkAgdFO+JVQCXdxEa4ToLXCMMS3SEqwBzlBa2bwp0hNMQUGvslKJugnZPc9lN+iDku7rCU9sTnZ4N+oDEWxsO8fBqY43pD3A38LcKmZ4ZQxA0PcTwPROI8SqGHpAi3HcJGzioitviGAyRnH4uEJbM5AnEYojwdjXEO0nc8pVfp/Q+BLZRW1betZkCmS0FyjH/qe6rlKgE6IPx2SAGzigABs4/QGPYYL1pOPoAAAAASUVORK5CYII=",
 	["scan_tab"] = "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAEF0lEQVR4nO2b7VHbQBCGXzL5j0sQFQQKyCAqiDvAdGAqwFQAqSCiAqACixn+BypAriCkAmd3tAyJfXva+5AnWH5mduSR5LPuvb29vTv5EwbOJwycnQAYODsBMHB2AmDgDF6Az+iZ5XJ5TIeSbER26LilJnslu9/b22uwYfbQA1TpUzqM8V5xKw3ZHdn3TYmRVQCqeEmHK7hbOpSK7LJvIbIIQBXnVr5F2+K5mZEIl+iJZAGo8tzac4S5eijcLc5IiFdkJmkUoMpPEFf53wiD48mcfq9AZqI9QCr/w3DrPdoWrF39WTxoLPaloyz2gIOcnhAlgNHtb9D23wb2ckv+Dtmx57YnspNcIgQLIAHvBXrln8km9IBPiIR+Y4p2NNGoqPwzZCBGAG75Urn8QDbO0TriZTXZvnILB8UKiQQJIC46Vy4/0AOVsJVzaPGQDhEasqNUsUNHAc0t2e3H2pc4MyS7JXshW9Kpn/LZmzCJSBPlckE2RSJmD+iI+keuFjUkSA197wDdvz2jw4XjUvKoEOIBWgvfKJUv0QbLEjpFlxcI13DnDiMkZp8hHvAL7sh/sDrUGUaK9wcgYMDjgdwAE0Ri8gBpTVdltCnsLWzZ4Tns3CnnvyEB63pAqZxfeyhpKe3+BdpEho0zwxpGuJ9T2TzMriZJI+uo4sIqgNaateOcL1ZMkEYNd5YYPRGzCuAMVIr7u/L5RYbKM41yPlqAPtYEC8e56LR4hUY5H70Ak7ImuDb2eoa0XAJkJ8UD1txOAtHCcW+N/5Q+ugAHwb9FOA+J9h1oHlYjEqsAteuky+XZC8gKtOkxc418FMiMVQAt11YnQCnrAR60pKdBJFYBesnCQpD1wMJx6Tll6dwkgPyAK7gdSpq8CWbK+RoJhARBzQsu0DPS+qfK5QoJhAigBbNS1vD6RF2ISY01ZgGkG9wol6+M8/pgqFwWXgu2m1sRkocp0M7zXfBIcZIz+nesQpnXIH0EJULiBdo+HWeGc3roMTJA5bDb+zZesnS72I0RDoi+IXCGdos7eK1OvIwr7xPykcr+igzECsCtXcO/lcWV51a6twghFecRZQIbWTZHUvYGC7SzvH3D7bVYg3+zNg6cBdrWLhBOsghJ2+NGT+ibJBGSZoPi2iX04TEXj55rE2oIyy61k+TpMIsgy13cCgvkhRdBjyTg+USOFiH3O0LcJaZiltigwVtt09V1BCq/gp4SM8Hdoa+3xN52bN5efLCIwZWu0VbiyVN2hYwi9CLAKpImj7D+rmAtxybwRYoKmUTYiAB9kEuEDysAk0OEDy0AkyrChxeASRFhK94WlzykK09wzh635nV5gwjO2eVW/V/AIMIaW/eHCY8IlfN+bCnS59/cvtLeKdxaAazs/jSFgbMTAAPnDwKljdwLUr3GAAAAAElFTkSuQmCC",
 	["spy_tab"] = "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAE50lEQVR4nO1a0XHbMAyFff1vOkGZCZpOUHmCeoMoEzSZoOoESSeIOkGSCSpP0GYCOxM0mcAFKtgnU3ikGMtxrvK70ykBQRCECYAENaaBY0wDx8EANHAcDEADx8EANHAcDEADR5IBlsvlCT/X/NzwM6VXAtFFdboUHVP6jroyquBfHvliNBpd0R7Bep3z69Ijf2S9fnfp38kAPIijevJHXtOCBzqmPYJ1m/PLeeRHqo2wiPWPugAPIJO+ofbkBe9o/3AG7Z/OqnsQXWLANT/Ir0raP34Auuh8TREEXYAtKP79BTTf85PxMnukPUJ/5YqfD4DlO+t4jvqPAoIdv+ag+YnqyXcKNLuGBuiKn7eA5RjFg5ALFIG2KZq8Gm4nQLJVl1BaLlDDGAyU8esU9DnjASujz4lG5PmyBlx2qRBZIlBlz61crzqdARGnOqcWRmDAn/yyOsx4oMzgd2SnyYllrBSo4j89MkxzzF/x65MhqmL+iU8cgwEzslEY/KE0mdH2yAxaKM0VBORYq8BygZxs3IFfM5Qm+8gQSIaM6e8AV65wB/rkLX6fwFb6Q/av2YqkYHmucM/8SftyCx3SXMvNAhmstXMdex1FYWvyM5BGvpINSZM59QDdZ+Qqk7rooLrODF7nB1DfBXKycesTWJDwZoB/2uceIZLmMnAyvQX8G7y+AT6BTrcxQQ382DbyW1CZaNubG7QK8H7ekNv8R3Otjwce3PlEwCs4jp3C1K9FEack4b+LbasDvv3Ifd8Z/At+vffpzLue99gTbsFa/ujXv+sw+ZzqSZRUp6xC/55rG4TKtiL8EdCpIluHdZxruoAjG9avgqI78rvVwDnVadMKtEK7jhkhMIal0yLG+9yaoAN0aAC1+iXFcbkMn+MrStMpiKYBThIGdBZjxIdliYYmtsIRBQ42ARdzBg1lovVc33gD7xJuR7whoB/EjAGDRHMF9LFvD2GxI94Q0Kpez7W5ApC/ZAZtYTFGgpcEyCeK44nCwdSBpoVBQ3FtPdfnusAC0EPBS6x+TnGcR4JpRmk6BTHuIMAZNLRaoAEEPLGS6qqNtRKEdqY8IaAxLJ1cjLfLVti8/OhhKzylza3w7RZb4Sfue2TwW5cmG1vhN16blLr9c7ccIZ0xKdmSfqY2CoochXWiJaWjAPTKJ+ix1xm8981//BjQ6QgZ4T1FBchtECnUlgYtA7wbej/bAOqrM8B/s0y8pQ1BZd2AZinWpBzXN3itkpgsT+uCIbUk9pv5P9KW0HghYyCDThJKYq2jvZUG0SpILUCe9HQ3kBOePCq+oENXi9cyQEk2psC3c/ICSwN9nC+QDBmzZWDVES3/0ie0DKAWRb5tFSAfdUArt1e0PSqDtrqbtNImKtTOrNWCdoIFoGdWwUJjQ8bPQ4N80UdtUGVcNEgyhjn5SKHWdMfQ7XBJOO1M0OTAnqEXhGRHArLEitxqeO71uFh/Mnpd1+MyeRQvjpOvx7XDd9C8qt/1EeS2guqA6oyCb6EVGTwN6pcVMM1R+BuCl8IVhdNkQQFEvxKL3M2Z9fiXROBQ1ukTnmg9IJLmuhQ4do0HgyZ6TUcdvl/qVBBppDkfV7R/WDpkXTNR5y9FBRptc6qPmSU4hLw49FYop7quUKZkpyQD/I84fC1OA8fBADRwHAxAA8fBADRwDN4AfwFjNBq2Mw2EYwAAAABJRU5ErkJggg=="
-}, "6c1c15e982"
+}, "8b23be0bc9"
 
 if game and type(game.IsLoaded) == "function" and not game:IsLoaded() then
 	pcall(function() game.Loaded:Wait() end)
@@ -166,6 +167,7 @@ do
 		isFolder      = pickFn({ "isfolder" }),
 		makeFolder    = pickFn({ "makefolder" }),
 		compareInstances = pickFn({ "compareinstances" }),
+		saveInstance  = pickFn({ "saveinstance", "saveplace", "synsaveinstance" }),
 		request       = pickFn({ "request", "http_request" }, "syn", "request") or pickFn({}, "http", "request"),
 	}
 
@@ -2781,10 +2783,12 @@ do
 
 	local E = {
 		LiveSync = true, ShowNil = true, HighlightSelected = true, ShowHidden = false,
-		Search = "", Nodes = {}, RootNodes = {}, FlatTree = {}, Selected = nil,
+		PickMode = false, Search = "", Nodes = {}, RootNodes = {}, FlatTree = {},
+		Selected = nil, Selection = {}, AnchorIdx = nil,
 		InspectorTab = "Props", PropFilter = "", DirtyTree = false, LastSync = 0,
 		ApiClasses = nil, ScriptCache = setmetatable({}, { __mode = "k" }),
-		Pool = {}, PropRows = {}, CrumbItems = {}, SelHL = nil,
+		Pool = {}, PropRows = {}, CrumbItems = {}, ExpandedProps = {},
+		SelHL = nil, SelHLs = {}, HoverHL = nil, Clipboard = nil,
 		LastClickObj = nil, LastClickAt = 0,
 	}
 	local eUI = {}
@@ -2795,26 +2799,103 @@ do
 		return (ok and type(ch) == "table") and ch or {}
 	end
 
-	local function updateSelectionHL(obj)
-		if E.SelHL then pcall(function() E.SelHL:Destroy() end); E.SelHL = nil end
-		if not E.HighlightSelected or not obj then return end
-		local isPV = false
-		pcall(function() isPV = obj:IsA("BasePart") or obj:IsA("Model") end)
-		if not isPV then return end
-		local okH, hl = pcall(function()
-			local h = Instance.new("Highlight")
-			h.Name = "BlueSixSpyHL"
-			h.Adornee = obj
-			h.FillColor = UI.Theme.Accent
-			h.FillTransparency = 0.72
-			h.OutlineColor = UI.Theme.Accent
-			h.OutlineTransparency = 0.1
-			h.Parent = App.Window and App.Window.Gui or Service("CoreGui")
-			return h
-		end)
-		if okH and hl then E.SelHL = hl end
+	function E.IsSelected(obj)
+		if not obj then return false end
+		for _, it in ipairs(E.Selection) do
+			if App.SameInst(it, obj) then return true end
+		end
+		return App.SameInst(E.Selected, obj)
 	end
-	E.ClearHighlight = function() updateSelectionHL(nil) end
+
+	function E.GetSelection()
+		if #E.Selection > 0 then return E.Selection end
+		if E.Selected then return { E.Selected } end
+		return {}
+	end
+
+	local function updateSelectionHL(objs)
+		for _, h in ipairs(E.SelHLs) do pcall(function() h:Destroy() end) end
+		table.clear(E.SelHLs)
+		E.SelHL = nil
+		if not E.HighlightSelected then return end
+		local list = (typeof(objs) == "Instance") and { objs } or (type(objs) == "table" and objs or {})
+		local parentGui = (App.Window and App.Window.Gui) or Service("CoreGui")
+		local created = 0
+		for _, obj in ipairs(list) do
+			if created >= 12 then break end
+			local isPV = false
+			pcall(function() isPV = obj:IsA("BasePart") or obj:IsA("Model") end)
+			if isPV then
+				local okH, hl = pcall(function()
+					local h = Instance.new("Highlight")
+					h.Name = "BlueSixSpyHL"
+					h.Adornee = obj
+					h.FillColor = UI.Theme.Accent
+					h.FillTransparency = 0.72
+					h.OutlineColor = UI.Theme.Accent
+					h.OutlineTransparency = 0.1
+					h.Parent = parentGui
+					return h
+				end)
+				if okH and hl then
+					created += 1
+					E.SelHLs[created] = hl
+					if not E.SelHL then E.SelHL = hl end
+				end
+			end
+		end
+	end
+	E.UpdateHighlights = function() updateSelectionHL(E.GetSelection()) end
+	E.ClearHighlight = function()
+		updateSelectionHL(nil)
+		if E.HoverHL then pcall(function() E.HoverHL:Destroy() end); E.HoverHL = nil end
+	end
+
+	function E.SetSelection(list, primary)
+		table.clear(E.Selection)
+		E.Selected = nil
+		if type(list) == "table" then
+			for _, it in ipairs(list) do
+				if typeof(it) == "Instance" and not E.IsSelected(it) then
+					E.Selection[#E.Selection + 1] = it
+				end
+			end
+		end
+		E.Selected = primary or E.Selection[#E.Selection] or nil
+		updateSelectionHL(E.Selection)
+		if E.OnTreeChanged then E.OnTreeChanged() end
+		if E.OnSelectedChanged then E.OnSelectedChanged() end
+	end
+
+	function E.ToggleSelect(obj)
+		if typeof(obj) ~= "Instance" then return end
+		for i, it in ipairs(E.Selection) do
+			if App.SameInst(it, obj) then
+				table.remove(E.Selection, i)
+				E.Selected = E.Selection[#E.Selection] or nil
+				updateSelectionHL(E.Selection)
+				if E.OnTreeChanged then E.OnTreeChanged() end
+				if E.OnSelectedChanged then E.OnSelectedChanged() end
+				return
+			end
+		end
+		E.Selection[#E.Selection + 1] = obj
+		E.Selected = obj
+		updateSelectionHL(E.Selection)
+		if E.OnTreeChanged then E.OnTreeChanged() end
+		if E.OnSelectedChanged then E.OnSelectedChanged() end
+	end
+
+	function E.RangeSelect(toIdx)
+		local fromIdx = E.AnchorIdx or toIdx
+		local lo, hi = math.min(fromIdx, toIdx), math.max(fromIdx, toIdx)
+		local picked = {}
+		for idx = lo, hi do
+			local nd = E.FlatTree[idx]
+			if nd and not nd.IsNilRoot and nd.Obj then picked[#picked + 1] = nd.Obj end
+		end
+		if #picked > 0 then E.SetSelection(picked, picked[#picked]) end
+	end
 
 	local function makeNode(obj, depth, isNilRoot)
 		if isNilRoot then
@@ -3121,10 +3202,12 @@ do
 			if nd then nd.Expanded = true; loadKids(nd) end
 		end
 		local found = findNode(obj)
-		E.Selected = found and found.Obj or obj
-		updateSelectionHL(E.Selected)
+		local target = found and found.Obj or obj
 		E.RebuildFlat()
-		if E.OnSelectedChanged then E.OnSelectedChanged() end
+		for i, nd in ipairs(E.FlatTree) do
+			if not nd.IsNilRoot and App.SameInst(nd.Obj, target) then E.AnchorIdx = i; break end
+		end
+		E.SetSelection({ target }, target)
 	end
 
 	eUI.dock = {}
@@ -3136,11 +3219,15 @@ do
 		minSize = Vector2.new(540, 78), defFloatSize = Vector2.new(740, 80),
 	})
 	local topBar = eUI.dock.Toolbar.Body
-	eUI.searchBox = App.MakeBox(topBar, "Search name, is:Part, prop:X<1, attr:K, tag:T", UDim2.fromOffset(6, 5), UDim2.new(1, -214, 0, 24), 4, true)
+	eUI.searchBox = App.MakeBox(topBar, "Search name, is:Part, prop:X<1, attr:K, tag:T", UDim2.fromOffset(6, 5), UDim2.new(1, -272, 0, 24), 4, true)
 	eUI.searchBox:GetPropertyChangedSignal("Text"):Connect(function()
 		E.Search = eUI.searchBox.Text or ""
 		E.RebuildFlat()
 	end)
+	eUI.pickBtn = App.MakeIconBtn(topBar, "PickBtn", "act_pick", "Pick", UDim2.new(1, -260, 0, 5), UDim2.fromOffset(54, 24), function()
+		if E.SetPickMode then E.SetPickMode(not E.PickMode) end
+	end, { IconSize = 13, TextSize = 9.5 })
+	App.SetPillActive(eUI.pickBtn, false)
 	App.MakeIconBtn(topBar, "RefreshBtn", "act_refresh", "", UDim2.new(1, -202, 0, 5), UDim2.fromOffset(28, 24), function()
 		E.InitRoots(); E.RebuildFlat()
 	end, { IconSize = 15 })
@@ -3155,7 +3242,7 @@ do
 	eUI.hlBtn = App.MakeIconBtn(topBar, "HLBtn", "cls_vfx", "HL", UDim2.new(1, -82, 0, 5), UDim2.fromOffset(46, 24), function(b)
 		E.HighlightSelected = not E.HighlightSelected
 		App.SetPillActive(b, E.HighlightSelected)
-		updateSelectionHL(E.HighlightSelected and E.Selected or nil)
+		updateSelectionHL(E.HighlightSelected and E.GetSelection() or nil)
 	end, { IconSize = 13, TextSize = 9.5 })
 	App.SetPillActive(eUI.hlBtn, E.HighlightSelected)
 	App.MakeIconBtn(topBar, "CollapseBtn", "act_fold", "", UDim2.new(1, -32, 0, 5), UDim2.fromOffset(26, 24), function()
@@ -3291,15 +3378,15 @@ do
 		local ico = App.MakeIconImg(row, "cls_service", UDim2.fromOffset(21, 4), 17, Color3.fromRGB(190, 200, 220), 5, false, 0)
 		local nameLbl = App.MakeLabel(row, "", 12, Enum.Font.Gotham, false, UDim2.fromOffset(43, 0), UDim2.new(1, -76, 1, 0), Enum.TextXAlignment.Left, 5)
 		local cntLbl = App.MakeLabel(row, "", 9.5, Enum.Font.RobotoMono, true, UDim2.new(1, -32, 0, 0), UDim2.fromOffset(28, ROW_H), Enum.TextXAlignment.Right, 5)
-		local slot = { Row = row, Exp = expBtn, ExpIco = expIco, Icon = ico, Name = nameLbl, Count = cntLbl, Node = nil }
+		local slot = { Row = row, Exp = expBtn, ExpIco = expIco, Icon = ico, Name = nameLbl, Count = cntLbl, Node = nil, FlatIdx = nil }
 
 		row.MouseEnter:Connect(function()
-			if slot.Node and not ((not slot.Node.IsNilRoot) and App.SameInst(E.Selected, slot.Node.Obj)) then
+			if slot.Node and not ((not slot.Node.IsNilRoot) and E.IsSelected(slot.Node.Obj)) then
 				row.BackgroundTransparency = 0.90
 			end
 		end)
 		row.MouseLeave:Connect(function()
-			if slot.Node and not ((not slot.Node.IsNilRoot) and App.SameInst(E.Selected, slot.Node.Obj)) then
+			if slot.Node and not ((not slot.Node.IsNilRoot) and E.IsSelected(slot.Node.Obj)) then
 				row.BackgroundTransparency = 1
 			end
 		end)
@@ -3309,10 +3396,8 @@ do
 			local hasKids = nd.IsNilRoot or (nd.ChildCount or 0) > 0
 			if not hasKids then
 				pcall(function() UI:PlaySFX("click", 1.04, 0.65) end)
-				E.Selected = nd.Obj
-				updateSelectionHL(nd.Obj)
-				if E.OnTreeChanged then E.OnTreeChanged() end
-				if E.OnSelectedChanged then E.OnSelectedChanged() end
+				E.AnchorIdx = slot.FlatIdx
+				E.SetSelection({ nd.Obj }, nd.Obj)
 				return
 			end
 			nd.Expanded = not nd.Expanded
@@ -3323,6 +3408,21 @@ do
 			local nd = slot.Node; if not nd then return end
 			pcall(function() UI:PlaySFX("click", 1.04, 0.65) end)
 			if nd.IsNilRoot then nd.Expanded = not nd.Expanded; loadKids(nd); E.RebuildFlat(); return end
+			local isCtrl, isShift = false, false
+			if UserInputService and UserInputService.IsKeyDown then
+				pcall(function()
+					isCtrl = UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) or UserInputService:IsKeyDown(Enum.KeyCode.RightControl)
+					isShift = UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) or UserInputService:IsKeyDown(Enum.KeyCode.RightShift)
+				end)
+			end
+			if isShift and slot.FlatIdx then
+				E.RangeSelect(slot.FlatIdx)
+				return
+			elseif isCtrl then
+				E.AnchorIdx = slot.FlatIdx
+				E.ToggleSelect(nd.Obj)
+				return
+			end
 			local now = os.clock()
 			if E.LastClickObj and App.SameInst(E.LastClickObj, nd.Obj) and (now - E.LastClickAt) <= 0.35 then
 				if (nd.ChildCount or 0) > 0 then
@@ -3335,10 +3435,19 @@ do
 				E.LastClickObj = nd.Obj
 				E.LastClickAt = now
 			end
-			E.Selected = nd.Obj
-			updateSelectionHL(nd.Obj)
-			if E.OnTreeChanged then E.OnTreeChanged() end
-			if E.OnSelectedChanged then E.OnSelectedChanged() end
+			E.AnchorIdx = slot.FlatIdx
+			E.SetSelection({ nd.Obj }, nd.Obj)
+		end)
+		row.MouseButton2Click:Connect(function()
+			local nd = slot.Node; if not nd or nd.IsNilRoot or not nd.Obj then return end
+			pcall(function() UI:PlaySFX("click", 1.08, 0.6) end)
+			if not E.IsSelected(nd.Obj) then
+				E.AnchorIdx = slot.FlatIdx
+				E.SetSelection({ nd.Obj }, nd.Obj)
+			end
+			if App.ExpTools and App.ExpTools.OpenContextMenu then
+				App.ExpTools.OpenContextMenu(nd.Obj)
+			end
 		end)
 		E.Pool[i] = slot
 	end
@@ -3353,6 +3462,7 @@ do
 			local nd = E.FlatTree[dataIdx]
 			if nd then
 				slot.Node = nd
+				slot.FlatIdx = dataIdx
 				slot.Row.Visible = true
 				slot.Row.Position = UDim2.fromOffset(0, (dataIdx - 1) * ROW_H)
 				local indent = nd.Depth * 13 + 2
@@ -3375,9 +3485,10 @@ do
 				slot.Name.Position = UDim2.fromOffset(indent + 43, 0)
 				slot.Name.Size = UDim2.new(1, -(indent + 76), 1, 0)
 				slot.Name.Text = nd.Name
-				slot.Row.BackgroundTransparency = ((not nd.IsNilRoot) and App.SameInst(E.Selected, nd.Obj)) and 0.78 or 1
+				slot.Row.BackgroundTransparency = ((not nd.IsNilRoot) and E.IsSelected(nd.Obj)) and 0.78 or 1
 			else
 				slot.Node = nil
+				slot.FlatIdx = nil
 				slot.Row.Visible = false
 			end
 		end
@@ -3469,14 +3580,83 @@ do
 		E.PropRows[#E.PropRows + 1] = l
 	end
 
-	local function renderPropsTab(obj)
+	local function writePropTargets(targets, pName, newVal)
+		local wrote = 0
+		for _, tObj in ipairs(targets) do
+			local okS = pcall(function() tObj[pName] = newVal end)
+			if not okS and App.Cap.setHidden then okS = pcall(App.Cap.setHidden, tObj, pName, newVal) end
+			if okS then wrote += 1 end
+		end
+		return wrote
+	end
+
+	local function readPropTargets(targets, pName)
+		local okFirst, firstVal = pcall(function() return targets[1][pName] end)
+		if not okFirst and E.ShowHidden and App.Cap.getHidden then
+			okFirst, firstVal = pcall(App.Cap.getHidden, targets[1], pName)
+		end
+		if not okFirst then return false, nil, false end
+		local conflict = false
+		for i = 2, #targets do
+			local okV, v = pcall(function() return targets[i][pName] end)
+			if not okV and E.ShowHidden and App.Cap.getHidden then
+				okV, v = pcall(App.Cap.getHidden, targets[i], pName)
+			end
+			if not okV or fmtPropVal(v) ~= fmtPropVal(firstVal) then
+				conflict = true; break
+			end
+		end
+		return true, firstVal, conflict
+	end
+
+	local function buildSubProps(val)
+		local t = typeof(val)
+		if t == "Vector3" then
+			return {
+				{ lbl = "X", v = val.X, apply = function(o, n) return Vector3.new(n, o.Y, o.Z) end },
+				{ lbl = "Y", v = val.Y, apply = function(o, n) return Vector3.new(o.X, n, o.Z) end },
+				{ lbl = "Z", v = val.Z, apply = function(o, n) return Vector3.new(o.X, o.Y, n) end },
+			}
+		elseif t == "CFrame" then
+			local p = val.Position
+			return {
+				{ lbl = "Pos.X", v = p.X, apply = function(o, n) local op = o.Position; return (o - op) + Vector3.new(n, op.Y, op.Z) end },
+				{ lbl = "Pos.Y", v = p.Y, apply = function(o, n) local op = o.Position; return (o - op) + Vector3.new(op.X, n, op.Z) end },
+				{ lbl = "Pos.Z", v = p.Z, apply = function(o, n) local op = o.Position; return (o - op) + Vector3.new(op.X, op.Y, n) end },
+			}
+		elseif t == "UDim2" then
+			return {
+				{ lbl = "X.Scale",  v = val.X.Scale,  apply = function(o, n) return UDim2.new(n, o.X.Offset, o.Y.Scale, o.Y.Offset) end },
+				{ lbl = "X.Offset", v = val.X.Offset, apply = function(o, n) return UDim2.new(o.X.Scale, math.floor(n + 0.5), o.Y.Scale, o.Y.Offset) end },
+				{ lbl = "Y.Scale",  v = val.Y.Scale,  apply = function(o, n) return UDim2.new(o.X.Scale, o.X.Offset, n, o.Y.Offset) end },
+				{ lbl = "Y.Offset", v = val.Y.Offset, apply = function(o, n) return UDim2.new(o.X.Scale, o.X.Offset, o.Y.Scale, math.floor(n + 0.5)) end },
+			}
+		elseif t == "Color3" then
+			return {
+				{ lbl = "R (0-255)", v = math.floor(val.R * 255 + 0.5), apply = function(o, n) return Color3.fromRGB(math.clamp(n, 0, 255), math.floor(o.G * 255 + 0.5), math.floor(o.B * 255 + 0.5)) end },
+				{ lbl = "G (0-255)", v = math.floor(val.G * 255 + 0.5), apply = function(o, n) return Color3.fromRGB(math.floor(o.R * 255 + 0.5), math.clamp(n, 0, 255), math.floor(o.B * 255 + 0.5)) end },
+				{ lbl = "B (0-255)", v = math.floor(val.B * 255 + 0.5), apply = function(o, n) return Color3.fromRGB(math.floor(o.R * 255 + 0.5), math.floor(o.G * 255 + 0.5), math.clamp(n, 0, 255)) end },
+			}
+		end
+		return nil
+	end
+
+	local function renderPropsTab(obj, rerender)
+		local targets = E.GetSelection()
+		if #targets == 0 then targets = { obj } end
 		local pq = string.lower(E.PropFilter or "")
 		local buckets = {}
 		for _, c in ipairs(CAT_ORDER) do buckets[c] = {} end
 		for _, pName in ipairs(getClassProps(obj)) do
 			if pq == "" or pName:lower():find(pq, 1, true) then
-				local cat = PROP_CAT[pName] or "OTHER"
-				table.insert(buckets[cat], pName)
+				local shared = true
+				for i = 2, #targets do
+					if not pcall(function() return targets[i][pName] end) then shared = false; break end
+				end
+				if shared then
+					local cat = PROP_CAT[pName] or "OTHER"
+					table.insert(buckets[cat], pName)
+				end
 			end
 		end
 		local order = 0
@@ -3486,58 +3666,142 @@ do
 				order += 1
 				addCatHdr(cat, order)
 				for _, pName in ipairs(list) do
-					local okV, val = pcall(function() return obj[pName] end)
-					if not okV and E.ShowHidden and App.Cap.getHidden then
-						okV, val = pcall(App.Cap.getHidden, obj, pName)
-					end
+					local okV, val, conflict = readPropTargets(targets, pName)
 					if okV then
 						order += 1
 						local row = App.MakeGlass(inspScroll, "Prop_" .. pName, nil, UDim2.new(1, 0, 0, 26), 7, 0.925, 4)
 						row.LayoutOrder = order
-						App.MakeLabel(row, pName, 10.5, Enum.Font.Gotham, true, UDim2.fromOffset(8, 0), UDim2.new(0.44, -8, 1, 0), Enum.TextXAlignment.Left, 5)
-						if typeof(val) == "Instance" then
-							App.MakePill(row, "ValInst", tostring(safeProp(val, "Name", "Instance")) .. " >", UDim2.new(0.46, 0, 0, 3), UDim2.new(0.54, -6, 0, 20), function()
-								if val ~= game then E.RevealObject(val) end
+						local vType = typeof(val)
+						local subSpecs = (not READONLY[pName]) and buildSubProps(val) or nil
+						local lblX = 8
+						if subSpecs then
+							local expOn = E.ExpandedProps[pName] == true
+							local subBtn = Instance.new("TextButton")
+							subBtn.Name = "SubExp"
+							subBtn.AutoButtonColor = false
+							subBtn.BackgroundTransparency = 1
+							subBtn.Text = ""
+							subBtn.Position = UDim2.fromOffset(3, 3)
+							subBtn.Size = UDim2.fromOffset(18, 20)
+							subBtn.ZIndex = 6
+							subBtn.Parent = row
+							local sIco = App.MakeIconImg(subBtn, expOn and "exp_down" or "exp_right", UDim2.fromOffset(4, 5), 10, UI.Theme.SubText, 7, false, 0.15)
+							table.insert(App.ThemeRefs.subIcons, sIco)
+							subBtn.Activated:Connect(function()
+								E.ExpandedProps[pName] = not expOn
+								rerender()
+							end)
+							lblX = 22
+						end
+						App.MakeLabel(row, pName, 10.5, Enum.Font.Gotham, true, UDim2.fromOffset(lblX, 0), UDim2.new(0.44, -lblX, 1, 0), Enum.TextXAlignment.Left, 5)
+						if vType == "Instance" then
+							App.MakePill(row, "ValInst", conflict and "—" or (tostring(safeProp(val, "Name", "Instance")) .. " >"), UDim2.new(0.46, 0, 0, 3), UDim2.new(0.54, -6, 0, 20), function()
+								if not conflict and val ~= game then E.RevealObject(val) end
 							end, 0.87, 5).TextSize = 9.5
-						elseif typeof(val) == "boolean" and not READONLY[pName] then
-							local tb = App.MakePill(row, "ValBool", tostring(val), UDim2.new(0.46, 0, 0, 3), UDim2.new(0.54, -6, 0, 20), function(b)
-								local okW = pcall(function() obj[pName] = not obj[pName] end)
-								if not okW and App.Cap.setHidden then pcall(App.Cap.setHidden, obj, pName, not val) end
-								local _, nv = pcall(function() return obj[pName] end)
-								b.Text = tostring(nv)
-								App.SetPillActive(b, nv == true, 0.90, 0.78)
+						elseif vType == "boolean" and not READONLY[pName] then
+							local tb = App.MakePill(row, "ValBool", conflict and "—" or tostring(val), UDim2.new(0.46, 0, 0, 3), UDim2.new(0.54, -6, 0, 20), function(b)
+								local nextV = conflict and true or (not val)
+								writePropTargets(targets, pName, nextV)
+								local _, nv, cf = readPropTargets(targets, pName)
+								val, conflict = nv, cf
+								b.Text = cf and "—" or tostring(nv)
+								App.SetPillActive(b, (not cf) and nv == true, 0.90, 0.78)
 							end, 0.90, 5)
-							App.SetPillActive(tb, val == true, 0.90, 0.78)
+							App.SetPillActive(tb, (not conflict) and val == true, 0.90, 0.78)
+						elseif vType == "EnumItem" and not READONLY[pName] then
+							local eb = App.MakePill(row, "ValEnum", conflict and "—" or (val.Name .. " v"), UDim2.new(0.46, 0, 0, 3), UDim2.new(0.54, -6, 0, 20), function(b)
+								if App.ExpTools and App.ExpTools.OpenEnumPicker then
+									App.ExpTools.OpenEnumPicker(val, function(picked)
+										writePropTargets(targets, pName, picked)
+										val, conflict = picked, false
+										b.Text = picked.Name .. " v"
+									end)
+								end
+							end, 0.88, 5)
+							eb.TextSize = 9.5
 						else
-							if typeof(val) == "Color3" then
-								local sw = Instance.new("Frame")
-								sw.BackgroundColor3 = val; sw.BorderSizePixel = 0
-								sw.Position = UDim2.new(0.44, 0, 0, 6); sw.Size = UDim2.fromOffset(14, 14)
-								sw.ZIndex = 5; sw.Parent = row; App.Corner(sw, 4)
+							local boxX = 0.48
+							if (vType == "Color3" or vType == "BrickColor") and not READONLY[pName] then
+								local curC = (vType == "BrickColor") and val.Color or val
+								local sw = Instance.new("TextButton")
+								sw.Name = "ColorSwatch"
+								sw.AutoButtonColor = false; sw.Text = ""
+								sw.BackgroundColor3 = curC; sw.BorderSizePixel = 0
+								sw.Position = UDim2.new(0.45, 0, 0, 5); sw.Size = UDim2.fromOffset(16, 16)
+								sw.ZIndex = 6; sw.Parent = row; App.Corner(sw, 5)
+								sw.Activated:Connect(function()
+									if App.ExpTools and App.ExpTools.OpenColorPicker then
+										App.ExpTools.OpenColorPicker(curC, vType == "BrickColor", function(newC)
+											curC = newC
+											sw.BackgroundColor3 = newC
+											local applyV = (vType == "BrickColor") and BrickColor.new(newC) or newC
+											writePropTargets(targets, pName, applyV)
+											val, conflict = applyV, false
+											local bRef = row:FindFirstChild("ValBox")
+											if bRef then bRef.Text = fmtPropVal(applyV) end
+										end)
+									end
+								end)
+								boxX = 0.52
 							end
 							local box = Instance.new("TextBox")
+							box.Name = "ValBox"
 							box.BackgroundTransparency = 1; box.ClearTextOnFocus = false
 							box.TextEditable = not READONLY[pName]
-							box.Position = UDim2.new(0.48, 0, 0, 0); box.Size = UDim2.new(0.52, -6, 1, 0)
+							box.Position = UDim2.new(boxX, 0, 0, 0); box.Size = UDim2.new(1 - boxX, -6, 1, 0)
 							box.Font = Enum.Font.RobotoMono; box.TextSize = 10; box.TextXAlignment = Enum.TextXAlignment.Right
 							box.TextColor3 = READONLY[pName] and UI.Theme.SubText or UI.Theme.Text
-							box.Text = fmtPropVal(val); box.ZIndex = 5; box.Parent = row
+							box.Text = conflict and "—" or fmtPropVal(val); box.ZIndex = 5; box.Parent = row
 							box.FocusLost:Connect(function(enter)
 								if enter and not READONLY[pName] then
 									local parsed, okParse = parsePropString(val, box.Text)
 									if okParse then
-										local okS = pcall(function() obj[pName] = parsed end)
-										if not okS and App.Cap.setHidden then okS = pcall(App.Cap.setHidden, obj, pName, parsed) end
-										if not okS then UI:Notify({ Title = "Property", Content = "Could not write " .. pName, Duration = 2 }) end
+										local wrote = writePropTargets(targets, pName, parsed)
+										if wrote == 0 then UI:Notify({ Title = "Property", Content = "Could not write " .. pName, Duration = 2 }) end
 									else
-										UI:Notify({ Title = "Property", Content = "Invalid value for " .. typeof(val), Duration = 2 })
+										UI:Notify({ Title = "Property", Content = "Invalid value for " .. vType, Duration = 2 })
 									end
-									local okN, nv = pcall(function() return obj[pName] end)
-									if okN then box.Text = fmtPropVal(nv) end
+									local okN, nv, cf = readPropTargets(targets, pName)
+									if okN then
+										val, conflict = nv, cf
+										box.Text = cf and "—" or fmtPropVal(nv)
+									end
 								end
 							end)
 						end
 						E.PropRows[#E.PropRows + 1] = row
+
+						if subSpecs and E.ExpandedProps[pName] then
+							for _, sp in ipairs(subSpecs) do
+								order += 1
+								local sRow = App.MakeGlass(inspScroll, "SubProp_" .. pName .. "_" .. sp.lbl, nil, UDim2.new(1, 0, 0, 22), 6, 0.945, 4)
+								sRow.LayoutOrder = order
+								App.MakeLabel(sRow, sp.lbl, 9.5, Enum.Font.RobotoMono, true, UDim2.fromOffset(24, 0), UDim2.new(0.44, -24, 1, 0), Enum.TextXAlignment.Left, 5)
+								local sBox = Instance.new("TextBox")
+								sBox.Name = "SubValBox"
+								sBox.BackgroundTransparency = 1; sBox.ClearTextOnFocus = false
+								sBox.Position = UDim2.new(0.48, 0, 0, 0); sBox.Size = UDim2.new(0.52, -6, 1, 0)
+								sBox.Font = Enum.Font.RobotoMono; sBox.TextSize = 9.5; sBox.TextXAlignment = Enum.TextXAlignment.Right
+								sBox.TextColor3 = UI.Theme.Text
+								sBox.Text = conflict and "—" or fmtPropVal(sp.v); sBox.ZIndex = 5; sBox.Parent = sRow
+								sBox.FocusLost:Connect(function(enter)
+									if enter then
+										local num = tonumber(sBox.Text)
+										if num ~= nil then
+											for _, tObj in ipairs(targets) do
+												local okCur, curV = pcall(function() return tObj[pName] end)
+												if okCur and curV ~= nil then
+													local okAp, updated = pcall(sp.apply, curV, num)
+													if okAp and updated ~= nil then pcall(function() tObj[pName] = updated end) end
+												end
+											end
+											rerender()
+										end
+									end
+								end)
+								E.PropRows[#E.PropRows + 1] = sRow
+							end
+						end
 					end
 				end
 			end
@@ -3753,12 +4017,18 @@ do
 			{ "act_tp", "Teleport To", function() local char = LocalPlayer and LocalPlayer.Character; local hrp = char and char:FindFirstChild("HumanoidRootPart"); local okC, cf = pcall(function() if obj:IsA("BasePart") then return obj.CFrame + Vector3.new(0, 4, 0) elseif obj:IsA("Model") then return obj:GetPivot() + Vector3.new(0, 4, 0) end; return nil end); if hrp and okC and cf then hrp.CFrame = cf; UI:Notify({ Title = "Teleport", Content = "Moved to " .. eUI.iTitle.Text, Duration = 2 }) else UI:Notify({ Title = "Teleport", Content = "No 3D position", Duration = 2 }) end end },
 			{ "act_tp", "Bring To Me", function() local char = LocalPlayer and LocalPlayer.Character; local hrp = char and char:FindFirstChild("HumanoidRootPart"); if not hrp then return end; local okB = pcall(function() if obj:IsA("BasePart") then obj.CFrame = hrp.CFrame * CFrame.new(0, 0, -5) elseif obj:IsA("Model") then obj:PivotTo(hrp.CFrame * CFrame.new(0, 0, -5)) end end); UI:Notify({ Title = okB and "Brought" or "Failed", Content = eUI.iTitle.Text, Duration = 2 }) end },
 			{ "act_copy", "Copy CFrame", function() local okC, cf = pcall(function() if obj:IsA("BasePart") then return obj.CFrame elseif obj:IsA("Model") then return obj:GetPivot() end; return nil end); if okC and cf then App.CopyText(Ser.ValueToLua(cf, 0, {}), "CFrame") else UI:Notify({ Title = "CFrame", Content = "No CFrame on object", Duration = 2 }) end end },
+			{ "act_clone", "Duplicate (Ctrl+D)", function() if E.DuplicateSelected then E.DuplicateSelected() end end },
+			{ "act_code", "Rename (F2)", function() if App.ExpTools and App.ExpTools.OpenRenameModal then App.ExpTools.OpenRenameModal(E.GetSelection()) end end },
+			{ "cls_model", "Group (Model)", function() if E.GroupSelected then E.GroupSelected() end end },
+			{ "cls_folder", "Ungroup", function() if E.UngroupSelected then E.UngroupSelected() end end },
 			{ "exp_tab", "Select Parent", function() local p = safeProp(obj, "Parent", nil); if p and p ~= game then E.RevealObject(p) end end },
-			{ "act_clone", "Clone Instance", function() local okCl, cl = pcall(function() local c = obj:Clone(); if c then c.Parent = obj.Parent end; return c end); UI:Notify({ Title = okCl and cl and "Cloned" or "Clone failed", Content = eUI.iTitle.Text, Duration = 2 }); E.RebuildFlat() end },
+			{ "act_trash", "Clear Children", function() if E.ClearChildrenSelected then E.ClearChildrenSelected() end end },
 			{ "cls_part", "Insert Part", function() pcall(function() local pt = Instance.new("Part"); pt.Anchored = true; pt.Parent = obj end); E.RebuildFlat() end },
 			{ "cls_folder", "Insert Folder", function() pcall(function() local fd = Instance.new("Folder"); fd.Parent = obj end); E.RebuildFlat() end },
-			{ "act_save", "Dump Summary", function() local kids = safeChildren(obj); App.CopyText(("-- %s [%s]\n-- Path: %s\n-- Children: %d"):format(eUI.iTitle.Text, cls, Ser.InstanceToPath(obj), #kids), "Summary") end },
-			{ "act_trash", "Delete", function() if App.SameInst(obj, game) or App.SameInst(obj, workspace) or App.SameInst(obj, Players) then return end; pcall(function() obj:Destroy() end); E.Selected = nil; updateSelectionHL(nil); E.RebuildFlat(); rerender() end, Color3.fromRGB(248, 113, 113) },
+			{ "act_save", "Save Instance", function() if E.SaveInstance then E.SaveInstance(obj) end end },
+			{ "act_save", "Save Place", function() if E.SaveInstance then E.SaveInstance(game) end end },
+			{ "act_copy", "Dump Summary", function() local kids = safeChildren(obj); App.CopyText(("-- %s [%s]\n-- Path: %s\n-- Children: %d"):format(eUI.iTitle.Text, cls, Ser.InstanceToPath(obj), #kids), "Summary") end },
+			{ "act_trash", "Delete", function() if E.DeleteSelected then E.DeleteSelected() end end, Color3.fromRGB(248, 113, 113) },
 		}
 
 		for i = 1, #grid, 2 do
@@ -3847,21 +4117,28 @@ do
 			eUI.iSub.Text = "Click any node in the Explorer tree"
 			return
 		end
+		local selCount = #E.GetSelection()
 		local cls = tostring(safeProp(obj, "ClassName", "Instance"))
 		local icoName, icoCol = App.ResolveClassIcon(cls, obj)
 		eUI.iBadge.BackgroundColor3 = icoCol
 		eUI.iIco.Image = App.Icon(icoName)
 		eUI.iIco.ImageColor3 = icoCol
-		eUI.iTitle.Text = tostring(safeProp(obj, "Name", "Instance"))
-		eUI.iSub.Text = ("%s  •  %d children"):format(cls, #safeChildren(obj))
+		if selCount > 1 then
+			eUI.iTitle.Text = ("%d instances selected"):format(selCount)
+			eUI.iSub.Text = ("Primary: %s (%s)  •  Shared edits apply to all"):format(tostring(safeProp(obj, "Name", "Instance")), cls)
+		else
+			eUI.iTitle.Text = tostring(safeProp(obj, "Name", "Instance"))
+			eUI.iSub.Text = ("%s  •  %d children"):format(cls, #safeChildren(obj))
+		end
 
-		if E.InspectorTab == "Props" then renderPropsTab(obj)
+		if E.InspectorTab == "Props" then renderPropsTab(obj, renderInspector)
 		elseif E.InspectorTab == "Attrs" then renderAttrsTab(obj, renderInspector)
 		elseif E.InspectorTab == "Events" then renderEventsTab(obj, renderInspector)
 		elseif E.InspectorTab == "Actions" then renderActionsTab(obj, cls, renderInspector)
 		else renderScriptTab(obj, cls, renderInspector) end
 	end
 	E.OnSelectedChanged = renderInspector
+	E.UI = eUI
 
 	local function markDirty(obj)
 		if not E.LiveSync then return end
@@ -3892,6 +4169,659 @@ do
 	E.RebuildFlat()
 	renderBreadcrumbs()
 	App.Explorer = E
+end
+
+do
+	local E, Ser = App.Explorer, App.Ser
+	local popGui = Instance.new("ScreenGui")
+	popGui.Name = "BlueSixExpPopups"
+	popGui.IgnoreGuiInset = true
+	popGui.ResetOnSpawn = false
+	popGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	popGui.DisplayOrder = 9800
+	local gParent = (App.Window and App.Window.Gui and App.Window.Gui.Parent) or Service("CoreGui") or (LocalPlayer and LocalPlayer:FindFirstChildOfClass("PlayerGui"))
+	pcall(function() popGui.Parent = gParent end)
+
+	local backdrop = Instance.new("TextButton")
+	backdrop.Name = "PopupBackdrop"
+	backdrop.AutoButtonColor = false
+	backdrop.Text = ""
+	backdrop.BackgroundTransparency = 1
+	backdrop.BorderSizePixel = 0
+	backdrop.Size = UDim2.fromScale(1, 1)
+	backdrop.Visible = false
+	backdrop.ZIndex = 1
+	backdrop.Parent = popGui
+
+	local Tools = {
+		Gui = popGui,
+		Backdrop = backdrop,
+		ActivePopup = nil,
+		ActiveSlider = nil,
+	}
+
+	local function getMousePos()
+		if UserInputService and UserInputService.GetMouseLocation then
+			local ok, p = pcall(function() return UserInputService:GetMouseLocation() end)
+			if ok and p then return p end
+		end
+		return Vector2.new(420, 260)
+	end
+
+	local function getViewport()
+		local okC, cam = pcall(function() return workspace and workspace.CurrentCamera end)
+		if okC and cam and cam.ViewportSize and cam.ViewportSize.X > 100 then return cam.ViewportSize end
+		return Vector2.new(1280, 720)
+	end
+
+	local function isProtectedRoot(obj)
+		if not obj then return true end
+		if App.SameInst(obj, game) or App.SameInst(obj, workspace) or App.SameInst(obj, Players) then return true end
+		local p = safeProp(obj, "Parent", nil)
+		return p ~= nil and App.SameInst(p, game)
+	end
+
+	local function safeChildren(obj)
+		if not obj then return {} end
+		local ok, ch = pcall(function() return obj:GetChildren() end)
+		return (ok and type(ch) == "table") and ch or {}
+	end
+
+	function Tools.CloseAll()
+		Tools.ActiveSlider = nil
+		if Tools.ActivePopup then
+			pcall(function() Tools.ActivePopup:Destroy() end)
+			Tools.ActivePopup = nil
+		end
+		backdrop.Visible = false
+	end
+	backdrop.Activated:Connect(Tools.CloseAll)
+	backdrop.MouseButton2Click:Connect(Tools.CloseAll)
+
+	local function makePopup(name, w, h, pos)
+		Tools.CloseAll()
+		local mp = pos or getMousePos()
+		local vp = getViewport()
+		local px = math.clamp(mp.X, 10, math.max(10, vp.X - w - 10))
+		local py = math.clamp(mp.Y, 10, math.max(10, vp.Y - h - 10))
+
+		local glass = 0.14
+		pcall(function()
+			local a = UI:GetGlassTransparency()
+			if type(a) == "number" then glass = math.min(0.22, a) end
+		end)
+
+		local shell = Instance.new("CanvasGroup")
+		shell.Name = name
+		shell.Active = true
+		shell.BackgroundColor3 = UI.Theme.Background
+		shell.BackgroundTransparency = glass
+		shell.BorderSizePixel = 0
+		shell.Position = UDim2.fromOffset(px, py)
+		shell.Size = UDim2.fromOffset(w, h)
+		shell.ClipsDescendants = true
+		shell.GroupTransparency = 0
+		shell.ZIndex = 10
+		shell.Parent = popGui
+		App.Corner(shell, 13)
+		table.insert(App.ThemeRefs.bgs, shell)
+
+		local sc = Instance.new("UIScale"); sc.Scale = 1; sc.Parent = shell
+		if TweenService then
+			sc.Scale = 0.92
+			shell.GroupTransparency = 0.6
+			pcall(function()
+				TweenService:Create(sc, TweenInfo.new(0.18, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+				TweenService:Create(shell, TweenInfo.new(0.15, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { GroupTransparency = 0 }):Play()
+			end)
+		end
+
+		backdrop.Visible = true
+		Tools.ActivePopup = shell
+		return shell
+	end
+
+	function E.CopySelected()
+		local sel = E.GetSelection()
+		if #sel == 0 then return false end
+		local list = {}
+		for _, o in ipairs(sel) do list[#list + 1] = o end
+		E.Clipboard = { mode = "copy", items = list }
+		UI:Notify({ Title = "Explorer", Content = ("Copied %d instance(s)"):format(#list), Duration = 2 })
+		return true
+	end
+
+	function E.CutSelected()
+		local sel = E.GetSelection()
+		local list = {}
+		for _, o in ipairs(sel) do if not isProtectedRoot(o) then list[#list + 1] = o end end
+		if #list == 0 then return false end
+		E.Clipboard = { mode = "cut", items = list }
+		UI:Notify({ Title = "Explorer", Content = ("Cut %d instance(s)"):format(#list), Duration = 2 })
+		return true
+	end
+
+	function E.PasteInto(dest)
+		local target = dest or E.Selected
+		if not target or not E.Clipboard or #E.Clipboard.items == 0 then return 0 end
+		local created = {}
+		for _, src in ipairs(E.Clipboard.items) do
+			if typeof(src) == "Instance" and not App.SameInst(src, target) then
+				local okDesc, isDesc = pcall(function() return target:IsDescendantOf(src) end)
+				if not (okDesc and isDesc) then
+					if E.Clipboard.mode == "cut" then
+						if pcall(function() src.Parent = target end) then created[#created + 1] = src end
+					else
+						local okCl, cl = pcall(function() local c = src:Clone(); if c then c.Parent = target end; return c end)
+						if okCl and cl then created[#created + 1] = cl end
+					end
+				end
+			end
+		end
+		if E.Clipboard.mode == "cut" then E.Clipboard = nil end
+		for _, nd in pairs(E.Nodes) do if nd.Expanded then nd.Loaded = false end end
+		E.RebuildFlat()
+		if #created > 0 then
+			E.SetSelection(created, created[#created])
+			UI:Notify({ Title = "Explorer", Content = ("Pasted %d instance(s)"):format(#created), Duration = 2 })
+		end
+		return #created
+	end
+
+	function E.DuplicateSelected()
+		local sel = E.GetSelection()
+		local clones = {}
+		for _, o in ipairs(sel) do
+			if not isProtectedRoot(o) then
+				local okCl, cl = pcall(function() local c = o:Clone(); if c then c.Parent = o.Parent end; return c end)
+				if okCl and cl then clones[#clones + 1] = cl end
+			end
+		end
+		for _, nd in pairs(E.Nodes) do if nd.Expanded then nd.Loaded = false end end
+		E.RebuildFlat()
+		if #clones > 0 then
+			E.SetSelection(clones, clones[#clones])
+			UI:Notify({ Title = "Explorer", Content = ("Duplicated %d instance(s)"):format(#clones), Duration = 2 })
+		end
+		return clones
+	end
+
+	function E.GroupSelected()
+		local sel = {}
+		for _, o in ipairs(E.GetSelection()) do if not isProtectedRoot(o) then sel[#sel + 1] = o end end
+		if #sel == 0 then return nil end
+		local par = safeProp(sel[1], "Parent", nil)
+		if not par then return nil end
+		local okM, mdl = pcall(function()
+			local m = Instance.new("Model")
+			m.Name = "Group"
+			m.Parent = par
+			return m
+		end)
+		if not okM or not mdl then return nil end
+		for _, o in ipairs(sel) do pcall(function() o.Parent = mdl end) end
+		for _, nd in pairs(E.Nodes) do if nd.Expanded then nd.Loaded = false end end
+		E.RevealObject(mdl)
+		UI:Notify({ Title = "Explorer", Content = ("Grouped %d instance(s) into Model"):format(#sel), Duration = 2 })
+		return mdl
+	end
+
+	function E.UngroupSelected()
+		local sel = E.GetSelection()
+		local moved = {}
+		for _, o in ipairs(sel) do
+			local cls = tostring(safeProp(o, "ClassName", ""))
+			local par = safeProp(o, "Parent", nil)
+			if not isProtectedRoot(o) and par and (cls == "Model" or cls == "Folder") then
+				for _, ch in ipairs(safeChildren(o)) do
+					if pcall(function() ch.Parent = par end) then moved[#moved + 1] = ch end
+				end
+				pcall(function() o:Destroy() end)
+			end
+		end
+		for _, nd in pairs(E.Nodes) do if nd.Expanded then nd.Loaded = false end end
+		E.RebuildFlat()
+		if #moved > 0 then
+			E.SetSelection(moved, moved[#moved])
+			UI:Notify({ Title = "Explorer", Content = ("Ungrouped %d child(ren)"):format(#moved), Duration = 2 })
+		else
+			E.SetSelection({}, nil)
+		end
+		return moved
+	end
+
+	function E.ClearChildrenSelected()
+		local n = 0
+		for _, o in ipairs(E.GetSelection()) do
+			for _, ch in ipairs(safeChildren(o)) do
+				if not isProtectedRoot(ch) then
+					if pcall(function() ch:Destroy() end) then n += 1 end
+				end
+			end
+		end
+		for _, nd in pairs(E.Nodes) do if nd.Expanded then nd.Loaded = false end end
+		E.RebuildFlat()
+		if E.OnSelectedChanged then E.OnSelectedChanged() end
+		UI:Notify({ Title = "Explorer", Content = ("Cleared %d child(ren)"):format(n), Duration = 2 })
+		return n
+	end
+
+	function E.DeleteSelected()
+		local n = 0
+		for _, o in ipairs(E.GetSelection()) do
+			if not isProtectedRoot(o) then
+				if pcall(function() o:Destroy() end) then n += 1 end
+			end
+		end
+		if n > 0 then
+			for _, nd in pairs(E.Nodes) do if nd.Expanded then nd.Loaded = false end end
+			E.SetSelection({}, nil)
+			E.RebuildFlat()
+			UI:Notify({ Title = "Explorer", Content = ("Deleted %d instance(s)"):format(n), Duration = 2 })
+		end
+		return n
+	end
+
+	function E.SaveInstance(targetObj)
+		if not App.Cap.saveInstance then
+			UI:Notify({ Title = "SaveInstance", Content = "Executor lacks saveinstance()", Duration = 3 })
+			return false
+		end
+		local isPlace = (targetObj == nil or App.SameInst(targetObj, game))
+		local baseName = isPlace
+			and ("BlueSixSpy_Place_" .. tostring(safeProp(game, "PlaceId", 0)) .. ".rbxlx")
+			or ("BlueSixSpy_" .. tostring(safeProp(targetObj, "Name", "Instance")):gsub("[^%w_%-]", "_") .. ".rbxm")
+		UI:Notify({ Title = "SaveInstance", Content = "Saving " .. baseName .. "...", Duration = 2.5 })
+		local ok, err
+		if isPlace then
+			ok, err = pcall(App.Cap.saveInstance, { FilePath = baseName, noscripts = false })
+			if not ok then ok, err = pcall(App.Cap.saveInstance, game, baseName) end
+		else
+			ok, err = pcall(App.Cap.saveInstance, { Object = targetObj, FilePath = baseName, noscripts = false })
+			if not ok then ok, err = pcall(App.Cap.saveInstance, targetObj, { FilePath = baseName }) end
+		end
+		UI:Notify({
+			Title = ok and "SaveInstance Done" or "SaveInstance Failed",
+			Content = ok and baseName or tostring(err),
+			Duration = 3,
+		})
+		return ok
+	end
+
+	function Tools.OpenRenameModal(objs)
+		local list = (type(objs) == "table" and #objs > 0) and objs or E.GetSelection()
+		if #list == 0 then return end
+		local curName = tostring(safeProp(list[1], "Name", "Instance"))
+		local vp = getViewport()
+		local pop = makePopup("RenamePopup", 272, 102, Vector2.new(vp.X * 0.5 - 136, vp.Y * 0.5 - 51))
+		App.MakeLabel(pop, (#list > 1) and ("Rename " .. #list .. " instances") or "Rename instance", 12, Enum.Font.GothamBold, false, UDim2.fromOffset(12, 8), UDim2.new(1, -24, 0, 18), Enum.TextXAlignment.Left, 12)
+		local box = App.MakeBox(pop, "New name...", UDim2.fromOffset(12, 32), UDim2.new(1, -24, 0, 26), 12, false)
+		box.Name = "RenameInput"
+		box.Text = curName
+		local function applyRename()
+			local nv = tostring(box.Text or "")
+			if nv ~= "" then
+				for _, o in ipairs(list) do
+					pcall(function() o.Name = nv end)
+					if E.Nodes[o] then E.Nodes[o].Name = nv end
+				end
+				E.RebuildFlat()
+				if E.OnSelectedChanged then E.OnSelectedChanged() end
+			end
+			Tools.CloseAll()
+		end
+		App.MakePill(pop, "RenameApply", "Apply", UDim2.new(1, -132, 1, -32), UDim2.fromOffset(58, 22), applyRename, 0.80, 12).TextSize = 10
+		App.MakePill(pop, "RenameCancel", "Cancel", UDim2.new(1, -68, 1, -32), UDim2.fromOffset(56, 22), Tools.CloseAll, 0.90, 12).TextSize = 10
+		box.FocusLost:Connect(function(enter) if enter then applyRename() end end)
+		pcall(function() box:CaptureFocus() end)
+	end
+
+	function Tools.OpenColorPicker(curColor, isBrick, onChanged, screenPos)
+		local r = math.floor((curColor and curColor.R or 1) * 255 + 0.5)
+		local g = math.floor((curColor and curColor.G or 1) * 255 + 0.5)
+		local b = math.floor((curColor and curColor.B or 1) * 255 + 0.5)
+		local pop = makePopup("ColorPickerPopup", 236, 220, screenPos)
+		App.MakeLabel(pop, isBrick and "BrickColor Picker" or "Color3 Picker", 11.5, Enum.Font.GothamBold, false, UDim2.fromOffset(12, 8), UDim2.new(1, -68, 0, 18), Enum.TextXAlignment.Left, 12)
+		App.MakePill(pop, "CloseCP", "Done", UDim2.new(1, -56, 0, 7), UDim2.fromOffset(46, 20), Tools.CloseAll, 0.84, 12).TextSize = 9.5
+
+		local preview = Instance.new("Frame")
+		preview.Name = "PreviewSwatch"
+		preview.BackgroundColor3 = Color3.fromRGB(r, g, b)
+		preview.BorderSizePixel = 0
+		preview.Position = UDim2.fromOffset(12, 32)
+		preview.Size = UDim2.fromOffset(56, 24)
+		preview.ZIndex = 12; preview.Parent = pop
+		App.Corner(preview, 7)
+
+		local hexBox = App.MakeBox(pop, "#RRGGBB", UDim2.fromOffset(74, 32), UDim2.new(1, -86, 0, 24), 12, false)
+		hexBox.Name = "HexInput"
+		hexBox.Font = Enum.Font.RobotoMono
+		hexBox.Text = string.format("#%02X%02X%02X", r, g, b)
+
+		local sliders = {}
+		local function syncColor(notify)
+			local c = Color3.fromRGB(r, g, b)
+			preview.BackgroundColor3 = c
+			hexBox.Text = string.format("#%02X%02X%02X", r, g, b)
+			local vals = { r, g, b }
+			for idx, sl in ipairs(sliders) do
+				local frac = math.clamp(vals[idx] / 255, 0, 1)
+				sl.Fill.Size = UDim2.new(frac, 0, 1, 0)
+				sl.ValLbl.Text = tostring(vals[idx])
+			end
+			if notify and onChanged then onChanged(c) end
+		end
+
+		hexBox.FocusLost:Connect(function(enter)
+			if not enter then return end
+			local hx = (hexBox.Text or ""):gsub("^#", "")
+			if #hx == 6 then
+				local nr, ng, nb = tonumber(hx:sub(1, 2), 16), tonumber(hx:sub(3, 4), 16), tonumber(hx:sub(5, 6), 16)
+				if nr and ng and nb then r, g, b = nr, ng, nb; syncColor(true) end
+			end
+		end)
+
+		local chans = {
+			{ id = "R", col = Color3.fromRGB(248, 113, 113), set = function(v) r = v end },
+			{ id = "G", col = Color3.fromRGB(74, 222, 128),  set = function(v) g = v end },
+			{ id = "B", col = Color3.fromRGB(96, 165, 250),  set = function(v) b = v end },
+		}
+		for idx, ch in ipairs(chans) do
+			local y = 64 + (idx - 1) * 32
+			App.MakeLabel(pop, ch.id, 10, Enum.Font.RobotoMono, false, UDim2.fromOffset(12, y), UDim2.fromOffset(16, 16), Enum.TextXAlignment.Left, 12)
+			local vLbl = App.MakeLabel(pop, "0", 10, Enum.Font.RobotoMono, true, UDim2.new(1, -40, 0, y), UDim2.fromOffset(28, 16), Enum.TextXAlignment.Right, 12)
+			local track = Instance.new("TextButton")
+			track.Name = "Track_" .. ch.id
+			track.AutoButtonColor = false; track.Text = ""
+			track.BackgroundColor3 = UI.Theme.Surface; track.BackgroundTransparency = 0.84; track.BorderSizePixel = 0
+			track.Position = UDim2.fromOffset(30, y + 3); track.Size = UDim2.new(1, -74, 0, 12)
+			track.ZIndex = 12; track.Parent = pop; App.Corner(track, 6)
+			local fill = Instance.new("Frame")
+			fill.BackgroundColor3 = ch.col; fill.BorderSizePixel = 0
+			fill.Size = UDim2.new(0.5, 0, 1, 0); fill.ZIndex = 13; fill.Parent = track; App.Corner(fill, 6)
+			local function applyX(px)
+				local ap, as = track.AbsolutePosition, track.AbsoluteSize
+				if as and as.X > 0 then
+					local frac = math.clamp((px - ap.X) / as.X, 0, 1)
+					ch.set(math.floor(frac * 255 + 0.5))
+					syncColor(true)
+				end
+			end
+			track.InputBegan:Connect(function(inp)
+				if inp.UserInputType == Enum.UserInputType.MouseButton1 or inp.UserInputType == Enum.UserInputType.Touch then
+					Tools.ActiveSlider = applyX
+					applyX(inp.Position.X)
+				end
+			end)
+			sliders[idx] = { Fill = fill, ValLbl = vLbl }
+		end
+
+		local presets = {
+			Color3.fromRGB(255, 255, 255), Color3.fromRGB(248, 113, 113), Color3.fromRGB(251, 146, 60), Color3.fromRGB(250, 204, 21),
+			Color3.fromRGB(74, 222, 128),  Color3.fromRGB(56, 189, 248),  Color3.fromRGB(129, 140, 248), Color3.fromRGB(192, 132, 252),
+		}
+		for idx, pc in ipairs(presets) do
+			local chip = Instance.new("TextButton")
+			chip.Name = "Preset_" .. idx
+			chip.AutoButtonColor = false; chip.Text = ""
+			chip.BackgroundColor3 = pc; chip.BorderSizePixel = 0
+			chip.Position = UDim2.fromOffset(12 + (idx - 1) * 27, 166)
+			chip.Size = UDim2.fromOffset(22, 22)
+			chip.ZIndex = 12; chip.Parent = pop; App.Corner(chip, 6)
+			chip.Activated:Connect(function()
+				r = math.floor(pc.R * 255 + 0.5)
+				g = math.floor(pc.G * 255 + 0.5)
+				b = math.floor(pc.B * 255 + 0.5)
+				syncColor(true)
+			end)
+		end
+		App.MakeLabel(pop, "Click or drag sliders, or enter #Hex", 9, Enum.Font.Gotham, true, UDim2.fromOffset(12, 196), UDim2.new(1, -24, 0, 14), Enum.TextXAlignment.Left, 12)
+		syncColor(false)
+	end
+
+	function Tools.OpenEnumPicker(enumItem, onPicked, screenPos)
+		local enumType = enumItem and enumItem.EnumType
+		local items = {}
+		if enumType and enumType.GetEnumItems then
+			local ok, list = pcall(function() return enumType:GetEnumItems() end)
+			if ok and type(list) == "table" then items = list end
+		end
+		if #items == 0 and enumItem then items = { enumItem } end
+		table.sort(items, function(a, b) return tostring(a.Name):lower() < tostring(b.Name):lower() end)
+
+		local pop = makePopup("EnumPickerPopup", 228, 246, screenPos)
+		App.MakeLabel(pop, "Enum." .. tostring(enumType or "Item"), 11, Enum.Font.GothamBold, false, UDim2.fromOffset(10, 7), UDim2.new(1, -20, 0, 16), Enum.TextXAlignment.Left, 12)
+		local qBox = App.MakeBox(pop, "Filter enum items...", UDim2.fromOffset(8, 27), UDim2.new(1, -16, 0, 22), 12, true)
+		local sf = App.MakeScroll(pop, UDim2.fromOffset(6, 54), UDim2.new(1, -12, 1, -60), 3, 2, 12)
+
+		local rows = {}
+		local function renderItems()
+			for _, r in ipairs(rows) do pcall(function() r:Destroy() end) end
+			table.clear(rows)
+			local q = string.lower(qBox.Text or "")
+			local ord = 0
+			for _, it in ipairs(items) do
+				local nm = tostring(it.Name)
+				if q == "" or nm:lower():find(q, 1, true) then
+					ord += 1
+					if ord > 120 then break end
+					local b = App.MakePill(sf, "EnumOpt_" .. nm, nm, nil, UDim2.new(1, 0, 0, 22), function()
+						if onPicked then onPicked(it) end
+						Tools.CloseAll()
+					end, (enumItem and it == enumItem) and 0.76 or 0.92, 13)
+					b.TextXAlignment = Enum.TextXAlignment.Left
+					b.TextSize = 10
+					b.LayoutOrder = ord
+					App.Pad(b, 0, 0, 8, 8)
+					rows[#rows + 1] = b
+				end
+			end
+		end
+		qBox:GetPropertyChangedSignal("Text"):Connect(renderItems)
+		renderItems()
+	end
+
+	function Tools.OpenContextMenu(targetObj, screenPos)
+		local obj = targetObj or E.Selected
+		if not obj then return end
+		local cls = tostring(safeProp(obj, "ClassName", "Instance"))
+		local canPaste = (E.Clipboard ~= nil and #E.Clipboard.items > 0)
+		local isPV = false
+		pcall(function() isPV = obj:IsA("BasePart") or obj:IsA("Model") end)
+		local isRemote = (cls == "RemoteEvent" or cls == "RemoteFunction" or cls == "UnreliableRemoteEvent")
+		local isScript = (cls == "LocalScript" or cls == "ModuleScript" or cls == "Script")
+		local isGroup = (cls == "Model" or cls == "Folder")
+
+		local items = {
+			{ "act_copy", "Copy (Ctrl+C)", function() E.CopySelected() end },
+			{ "act_code", "Cut (Ctrl+X)", function() E.CutSelected() end },
+		}
+		if canPaste then
+			items[#items + 1] = { "act_copy", "Paste Into (Ctrl+V)", function() E.PasteInto(obj) end }
+		end
+		items[#items + 1] = { "act_clone", "Duplicate (Ctrl+D)", function() E.DuplicateSelected() end }
+		items[#items + 1] = { "act_code", "Rename (F2)", function() Tools.OpenRenameModal(E.GetSelection()) end, keepOpen = true }
+		items[#items + 1] = { "cls_model", "Group as Model", function() E.GroupSelected() end }
+		if isGroup then
+			items[#items + 1] = { "cls_folder", "Ungroup", function() E.UngroupSelected() end }
+		end
+		items[#items + 1] = { "act_trash", "Clear Children", function() E.ClearChildrenSelected() end }
+		items[#items + 1] = { "act_copy", "Copy Path", function() App.CopyText(Ser.InstanceToPath(obj), "Path") end }
+		if isPV then
+			items[#items + 1] = { "act_tp", "Teleport To", function()
+				local char = LocalPlayer and LocalPlayer.Character
+				local hrp = char and char:FindFirstChild("HumanoidRootPart")
+				local okC, cf = pcall(function() return obj:IsA("BasePart") and (obj.CFrame + Vector3.new(0, 4, 0)) or (obj:GetPivot() + Vector3.new(0, 4, 0)) end)
+				if hrp and okC and cf then hrp.CFrame = cf end
+			end }
+		end
+		if isRemote then
+			items[#items + 1] = { "spy_tab", "Open in Remote Spy", function() App.Spy.RegisterRemote(obj); App.Window:SelectTab(App.Tabs.Spy) end, Color3.fromRGB(251, 191, 36) }
+		end
+		if isScript then
+			items[#items + 1] = { "act_code", "View Script", function() E.InspectorTab = "Script"; if E.OnSelectedChanged then E.OnSelectedChanged() end end }
+		end
+		items[#items + 1] = { "act_save", "Save Instance (.rbxm)", function() E.SaveInstance(obj) end }
+		items[#items + 1] = { "act_trash", "Delete (Del)", function() E.DeleteSelected() end, Color3.fromRGB(248, 113, 113) }
+
+		local h = math.min(340, #items * 26 + 14)
+		local pop = makePopup("ExpContextMenu", 196, h, screenPos)
+		local sf = App.MakeScroll(pop, UDim2.fromOffset(4, 4), UDim2.new(1, -8, 1, -8), 2, 2, 12)
+		for idx, it in ipairs(items) do
+			local b = App.MakeIconBtn(sf, "Ctx_" .. idx, it[1], it[2], nil, UDim2.new(1, 0, 0, 24), function()
+				if not it.keepOpen then Tools.CloseAll() end
+				it[3]()
+			end, { IdleT = 0.94, IconSize = 12, IconColor = it[4], TextColor = it[4], TextSize = 10, Z = 13 })
+			b.LayoutOrder = idx
+		end
+	end
+
+	local function setHoverTarget(obj)
+		if E.HoverHL then
+			if E.HoverHL.Adornee == obj then return end
+			pcall(function() E.HoverHL:Destroy() end)
+			E.HoverHL = nil
+		end
+		if not obj then return end
+		local okH, hl = pcall(function()
+			local h = Instance.new("Highlight")
+			h.Name = "BlueSixPickHover"
+			h.Adornee = obj
+			h.FillColor = Color3.fromRGB(56, 189, 248)
+			h.FillTransparency = 0.78
+			h.OutlineColor = Color3.fromRGB(56, 189, 248)
+			h.OutlineTransparency = 0.05
+			h.Parent = popGui
+			return h
+		end)
+		if okH and hl then E.HoverHL = hl end
+	end
+
+	function E.PickAtScreenPos(pt)
+		local mp = pt or getMousePos()
+		local hit = nil
+		pcall(function()
+			local cam = workspace and workspace.CurrentCamera
+			if cam and cam.ViewportPointToRay and workspace.Raycast then
+				local ray = cam:ViewportPointToRay(mp.X, mp.Y)
+				local params = nil
+				if RaycastParams and RaycastParams.new then
+					params = RaycastParams.new()
+					params.FilterType = Enum.RaycastFilterType.Exclude
+					local char = LocalPlayer and LocalPlayer.Character
+					if char then params.FilterDescendantsInstances = { char } end
+				end
+				local res = workspace:Raycast(ray.Origin, ray.Direction * 2000, params)
+				if res and res.Instance then hit = res.Instance end
+			end
+		end)
+		if not hit and LocalPlayer and LocalPlayer.GetMouse then
+			pcall(function()
+				local m = LocalPlayer:GetMouse()
+				if m and m.Target then hit = m.Target end
+			end)
+		end
+		return hit
+	end
+
+	function E.SetPickMode(on)
+		E.PickMode = on and true or false
+		if E.UI and E.UI.pickBtn then App.SetPillActive(E.UI.pickBtn, E.PickMode) end
+		if not E.PickMode then
+			setHoverTarget(nil)
+		else
+			UI:Notify({ Title = "3D Pick Mode", Content = "Click any 3D object (Shift=Model, Ctrl=Multi, RMB/Esc=Cancel)", Duration = 3 })
+		end
+	end
+
+	local pickSig = (RunService and RunService.RenderStepped) or (RunService and RunService.Heartbeat)
+	if pickSig then
+		connectSafe(pickSig, function()
+			if not UI.Unloaded and E.PickMode then
+				local hit = E.PickAtScreenPos(getMousePos())
+				setHoverTarget(hit)
+			end
+		end)
+	end
+
+	if UserInputService then
+		connectSafe(UserInputService.InputChanged, function(inp)
+			if Tools.ActiveSlider and (inp.UserInputType == Enum.UserInputType.MouseMovement or inp.UserInputType == Enum.UserInputType.Touch) then
+				Tools.ActiveSlider(inp.Position.X)
+			end
+		end)
+		connectSafe(UserInputService.InputEnded, function(inp)
+			if Tools.ActiveSlider and (inp.UserInputType == Enum.UserInputType.MouseButton1 or inp.UserInputType == Enum.UserInputType.Touch) then
+				Tools.ActiveSlider = nil
+			end
+		end)
+		connectSafe(UserInputService.InputBegan, function(inp, gp)
+			if UI.Unloaded then return end
+			if inp.KeyCode == Enum.KeyCode.Escape then
+				if Tools.ActivePopup then Tools.CloseAll() end
+				if E.PickMode then E.SetPickMode(false) end
+				return
+			end
+
+			if E.PickMode then
+				if inp.UserInputType == Enum.UserInputType.MouseButton2 then
+					E.SetPickMode(false)
+					return
+				elseif inp.UserInputType == Enum.UserInputType.MouseButton1 and not gp then
+					local hit = E.PickAtScreenPos(getMousePos())
+					if hit then
+						local isCtrl, isShift = false, false
+						if UserInputService.IsKeyDown then
+							pcall(function()
+								isCtrl = UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) or UserInputService:IsKeyDown(Enum.KeyCode.RightControl)
+								isShift = UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) or UserInputService:IsKeyDown(Enum.KeyCode.RightShift)
+							end)
+						end
+						if isShift then
+							local okM, anc = pcall(function() return hit:FindFirstAncestorOfClass("Model") end)
+							if okM and anc and not App.SameInst(anc, workspace) then hit = anc end
+						end
+						if isCtrl then
+							E.ToggleSelect(hit)
+						else
+							E.RevealObject(hit)
+							E.SetPickMode(false)
+						end
+						pcall(function() UI:PlaySFX("toggle_on", 1.06, 0.7) end)
+					end
+					return
+				end
+			end
+
+			if gp then return end
+			if UserInputService.GetFocusedTextBox then
+				local okF, foc = pcall(function() return UserInputService:GetFocusedTextBox() end)
+				if okF and foc then return end
+			end
+			if not (App.Window and App.Window.Opened and App.Tabs.Explorer and App.Tabs.Explorer.Active) then return end
+
+			local isCtrl = false
+			if UserInputService.IsKeyDown then
+				pcall(function() isCtrl = UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) or UserInputService:IsKeyDown(Enum.KeyCode.RightControl) end)
+			end
+			if isCtrl and inp.KeyCode == Enum.KeyCode.C then E.CopySelected()
+			elseif isCtrl and inp.KeyCode == Enum.KeyCode.X then E.CutSelected()
+			elseif isCtrl and inp.KeyCode == Enum.KeyCode.V then E.PasteInto(E.Selected)
+			elseif isCtrl and inp.KeyCode == Enum.KeyCode.D then E.DuplicateSelected()
+			elseif isCtrl and inp.KeyCode == Enum.KeyCode.G then E.GroupSelected()
+			elseif isCtrl and inp.KeyCode == Enum.KeyCode.U then E.UngroupSelected()
+			elseif inp.KeyCode == Enum.KeyCode.F2 then Tools.OpenRenameModal(E.GetSelection())
+			elseif inp.KeyCode == Enum.KeyCode.Delete then E.DeleteSelected() end
+		end)
+	end
+
+	function Tools.Destroy()
+		E.SetPickMode(false)
+		Tools.CloseAll()
+		if popGui then pcall(function() popGui:Destroy() end) end
+	end
+
+	App.ExpTools = Tools
 end
 
 do
@@ -4091,6 +5021,9 @@ do
 	ExpSec:AddButton({ Name = "Load full Roblox API Dump", Description = "Fetches Mini-API-Dump.json", Callback = function()
 		task.spawn(function() E.LoadFullAPIDump() end)
 	end })
+	ExpSec:AddButton({ Name = "Save current place (.rbxlx)", Description = "Requires executor saveinstance()", Callback = function()
+		task.spawn(function() if E.SaveInstance then E.SaveInstance(game) end end)
+	end })
 
 	local Look = Tabs.Settings:AddSection({ Name = "Appearance", Side = "Right" })
 	Look:AddDropdown({ Name = "Theme", Options = { "Midnight", "BlueSix", "Amethyst", "Frost" }, Default = "Midnight", Flag = "SpyUI_Theme", Callback = function(v)
@@ -4126,6 +5059,7 @@ do
 	UI.OnUnload = function()
 		S.Unhook()
 		E.ClearHighlight()
+		if App.ExpTools and App.ExpTools.Destroy then App.ExpTools.Destroy() end
 		if App.SpyDock and App.SpyDock.Destroy then App.SpyDock.Destroy() end
 		if S.InternalGuard then pcall(function() S.InternalGuard:Destroy() end) end
 		for _, c in ipairs(App.Conns) do pcall(function() c:Disconnect() end) end
