@@ -20,7 +20,7 @@ local BlueSixSpy = loadstring(game:HttpGet("https://raw.githubusercontent.com/EQ
   - 5 Inspector sub-tabs: `Script` | `Args` (interactive tree with nested table expand & `Instance` jump) | `Hook` | `Caller` (stack, constants, upvalues, `Decompile`) | `Info`
 - **Workspace Explorer v3**
   - Deduplicated root services with `compareinstances` support
-  - Virtualized 30-row hierarchy tree with **55 embedded monochrome icons**, child counts, disclosure icons, hover & double-click expand
+  - Virtualized 30-row hierarchy tree with **54 embedded monochrome icons**, child counts, disclosure icons, hover & double-click expand
   - Advanced search (`name`, `is:Class`, `prop:X<1`, `attr:Key`, `tag:Tag`), breadcrumb bar, `Me` / `Char` quick-jumps, and 3D `Highlight` toggle
   - 5 Inspector sub-tabs: `Props` (categorized, `API` dump loader, `Hidden` toggle, `Instance` jumps) | `Attrs` (typed attributes + `CollectionService` tags add/remove) | `Events` (`getconnections` + children breakdown) | `Script` (stats + `Require`) | `Actions` (2-column grid)
 - **Live Scanner**
