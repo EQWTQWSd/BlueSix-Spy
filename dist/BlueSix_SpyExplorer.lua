@@ -3009,18 +3009,25 @@ do
 
 		local lq = q:lower()
 		local isDigits = q:match("^%d%d%d%d%d+$") ~= nil
+		local ID_CLASS_PROP = {
+			Animation = "AnimationId", Sound = "SoundId", MeshPart = "MeshId",
+			Decal = "Texture", Texture = "Texture", ImageLabel = "Image",
+			ImageButton = "Image", SpecialMesh = "MeshId", ParticleEmitter = "Texture",
+			Beam = "Texture", Trail = "Texture",
+		}
 		local tokens = {}
 		for tok in lq:gmatch("%S+") do tokens[#tokens + 1] = tok end
-		return function(obj, name, cls)
-			local hay = name:lower() .. " " .. cls:lower()
+		return function(obj, name, cls, preHay)
+			local hay = preHay or (name:lower() .. " " .. cls:lower())
 			local allMatch = true
 			for i = 1, #tokens do
 				if not hay:find(tokens[i], 1, true) then allMatch = false; break end
 			end
 			if allMatch then return true end
 			if isDigits then
-				for _, idProp in ipairs({ "AnimationId", "SoundId", "MeshId", "TextureID", "Image" }) do
-					local okP, pv = pcall(function() return obj[idProp] end)
+				local pName = ID_CLASS_PROP[cls]
+				if pName then
+					local okP, pv = pcall(function() return obj[pName] end)
 					if okP and type(pv) == "string" and pv:find(q, 1, true) then return true end
 				end
 			end
@@ -3028,9 +3035,37 @@ do
 		end
 	end
 
+	local function readObjMeta(o)
+		return o.Name, o.ClassName
+	end
+
+	local function buildOwnSet()
+		local ownSet = {}
+		local ownGuis = {}
+		if App.Window and App.Window.Gui then ownGuis[#ownGuis + 1] = App.Window.Gui end
+		if App.SpyDock and App.SpyDock.Gui then ownGuis[#ownGuis + 1] = App.SpyDock.Gui end
+		if App.ExpTools and App.ExpTools.Gui then ownGuis[#ownGuis + 1] = App.ExpTools.Gui end
+		for i = 1, #ownGuis do
+			local g = ownGuis[i]
+			ownSet[g] = true
+			local okD, desc = pcall(function() return g:GetDescendants() end)
+			if okD and type(desc) == "table" then
+				for j = 1, #desc do ownSet[desc[j]] = true end
+			end
+		end
+		return ownSet
+	end
+
+	function E.InvalidateSearchCache()
+		E.SearchIndex = nil
+		E.SearchIndexAt = 0
+		E.SearchDirty = false
+	end
+
 	function E.InitRoots()
 		table.clear(E.RootNodes)
 		E.Nodes = {}
+		E.InvalidateSearchCache()
 		local gameKids = safeChildren(game)
 		local byClass = {}
 		for _, ch in ipairs(gameKids) do
@@ -3071,86 +3106,105 @@ do
 		local matcher = buildMatcher(E.Search)
 		if matcher then
 			local MAX_TOTAL, MAX_PER_SVC, MAX_SCAN_PER_SVC = 400, 100, 60000
-			local ownGuis = {}
-			if App.Window and App.Window.Gui then ownGuis[#ownGuis + 1] = App.Window.Gui end
-			if App.SpyDock and App.SpyDock.Gui then ownGuis[#ownGuis + 1] = App.SpyDock.Gui end
-			if App.ExpTools and App.ExpTools.Gui then ownGuis[#ownGuis + 1] = App.ExpTools.Gui end
-
-			local function isOwnUi(obj)
-				for i = 1, #ownGuis do
-					local g = ownGuis[i]
-					if App.SameInst(obj, g) then return true end
-					local okD, d = pcall(function() return obj:IsDescendantOf(g) end)
-					if okD and d then return true end
+			local now = os.clock()
+			if not E.SearchIndex or (E.SearchDirty and now - (E.SearchIndexAt or 0) > 10) then
+				local ownSet = buildOwnSet()
+				local buckets = {}
+				local normalRoots, coreRoots = {}, {}
+				for _, rn in ipairs(E.RootNodes) do
+					if not rn.IsNilRoot and rn.Obj then
+						local okC, rc = pcall(readObjMeta, rn.Obj)
+						if okC and rc == "CoreGui" then coreRoots[#coreRoots + 1] = rn
+						else normalRoots[#normalRoots + 1] = rn end
+					end
 				end
-				return false
+				local orderedRoots = {}
+				for _, rn in ipairs(normalRoots) do orderedRoots[#orderedRoots + 1] = rn end
+				for _, rn in ipairs(coreRoots) do orderedRoots[#orderedRoots + 1] = rn end
+
+				local function pushRec(list, obj)
+					if not obj or ownSet[obj] then return end
+					local okM, nm, cls = pcall(readObjMeta, obj)
+					if not okM then return end
+					nm = tostring(nm or "")
+					cls = tostring(cls or "")
+					if nm == "" and cls == "" then return end
+					list[#list + 1] = { Obj = obj, Name = nm, Class = cls, Hay = nm:lower() .. " " .. cls:lower() }
+				end
+
+				for _, rn in ipairs(orderedRoots) do
+					local root = rn.Obj
+					local b = {}
+					pushRec(b, root)
+					local okDesc, desc = pcall(function() return root:GetDescendants() end)
+					if okDesc and type(desc) == "table" then
+						local limit = math.min(#desc, MAX_SCAN_PER_SVC)
+						for i = 1, limit do pushRec(b, desc[i]) end
+					else
+						local visited = 0
+						local function fallbackScan(obj)
+							if visited >= 6000 or ownSet[obj] then return end
+							visited += 1
+							pushRec(b, obj)
+							local chs = safeChildren(obj)
+							for i = 1, #chs do fallbackScan(chs[i]) end
+						end
+						local chs = safeChildren(root)
+						for i = 1, #chs do fallbackScan(chs[i]) end
+					end
+					if #b > 0 then buckets[#buckets + 1] = b end
+				end
+
+				E.SearchIndex = buckets
+				E.SearchIndexAt = now
+				E.SearchDirty = false
 			end
 
 			local seenHit = {}
-			local function tryAdd(obj, perSvc)
-				if #E.FlatTree >= MAX_TOTAL or perSvc >= MAX_PER_SVC then return perSvc end
-				if not obj or seenHit[obj] then return perSvc end
-				if isOwnUi(obj) then return perSvc end
-				local okN, nm = pcall(function() return obj.Name end)
-				local okC, cls = pcall(function() return obj.ClassName end)
-				nm = okN and tostring(nm) or ""
-				cls = okC and tostring(cls) or ""
-				if nm == "" and cls == "" then return perSvc end
-				if matcher(obj, nm, cls) then
-					seenHit[obj] = true
-					E.FlatTree[#E.FlatTree + 1] = {
-						Obj = obj, Name = nm, Class = cls, Depth = 0,
-						Expanded = false, Loaded = true, Children = {}, ChildCount = 0,
-						IsSearchHit = true,
-					}
-					return perSvc + 1
-				end
-				return perSvc
-			end
-
-			local normalRoots, coreRoots = {}, {}
-			for _, rn in ipairs(E.RootNodes) do
-				if not rn.IsNilRoot and rn.Obj then
-					local rc = tostring(safeProp(rn.Obj, "ClassName", ""))
-					if rc == "CoreGui" then coreRoots[#coreRoots + 1] = rn
-					else normalRoots[#normalRoots + 1] = rn end
-				end
-			end
-			local orderedRoots = {}
-			for _, rn in ipairs(normalRoots) do orderedRoots[#orderedRoots + 1] = rn end
-			for _, rn in ipairs(coreRoots) do orderedRoots[#orderedRoots + 1] = rn end
-
-			for _, rn in ipairs(orderedRoots) do
-				if #E.FlatTree >= MAX_TOTAL then break end
-				local root = rn.Obj
-				local perSvc = tryAdd(root, 0)
-				local okDesc, desc = pcall(function() return root:GetDescendants() end)
-				if okDesc and type(desc) == "table" then
-					local limit = math.min(#desc, MAX_SCAN_PER_SVC)
-					for i = 1, limit do
-						if #E.FlatTree >= MAX_TOTAL or perSvc >= MAX_PER_SVC then break end
-						perSvc = tryAdd(desc[i], perSvc)
+			local flat = E.FlatTree
+			local buckets = E.SearchIndex
+			for bi = 1, #buckets do
+				if #flat >= MAX_TOTAL then break end
+				local b = buckets[bi]
+				local perSvc = 0
+				for i = 1, #b do
+					if #flat >= MAX_TOTAL or perSvc >= MAX_PER_SVC then break end
+					local rec = b[i]
+					local obj = rec.Obj
+					if not seenHit[obj] and matcher(obj, rec.Name, rec.Class, rec.Hay) then
+						seenHit[obj] = true
+						perSvc += 1
+						flat[#flat + 1] = {
+							Obj = obj, Name = rec.Name, Class = rec.Class, Depth = 0,
+							Expanded = false, Loaded = true, Children = {}, ChildCount = 0,
+							IsSearchHit = true,
+						}
 					end
-				else
-					local visited = 0
-					local function fallbackScan(obj)
-						if visited >= 6000 or #E.FlatTree >= MAX_TOTAL or perSvc >= MAX_PER_SVC then return end
-						visited += 1
-						perSvc = tryAdd(obj, perSvc)
-						for _, ch in ipairs(safeChildren(obj)) do fallbackScan(ch) end
-					end
-					for _, ch in ipairs(safeChildren(root)) do fallbackScan(ch) end
 				end
 			end
 
-			if E.ShowNil and App.Cap.getNil and #E.FlatTree < MAX_TOTAL then
+			if E.ShowNil and App.Cap.getNil and #flat < MAX_TOTAL then
 				local okN, list = pcall(App.Cap.getNil)
 				if okN and type(list) == "table" then
 					local perNil = 0
 					for i = 1, math.min(#list, 1000) do
-						if #E.FlatTree >= MAX_TOTAL or perNil >= MAX_PER_SVC then break end
+						if #flat >= MAX_TOTAL or perNil >= MAX_PER_SVC then break end
 						local obj = list[i]
-						if typeof(obj) == "Instance" then perNil = tryAdd(obj, perNil) end
+						if typeof(obj) == "Instance" and not seenHit[obj] then
+							local okM, nm, cls = pcall(readObjMeta, obj)
+							if okM then
+								nm, cls = tostring(nm or ""), tostring(cls or "")
+								if matcher(obj, nm, cls, nm:lower() .. " " .. cls:lower()) then
+									seenHit[obj] = true
+									perNil += 1
+									flat[#flat + 1] = {
+										Obj = obj, Name = nm, Class = cls, Depth = 0,
+										Expanded = false, Loaded = true, Children = {}, ChildCount = 0,
+										IsSearchHit = true,
+									}
+								end
+							end
+						end
 					end
 				end
 			end
@@ -3323,17 +3377,32 @@ do
 	})
 	local topBar = eUI.dock.Toolbar.Body
 	eUI.searchBox = App.MakeBox(topBar, "Search name, is:Part, prop:X<1, attr:K, tag:T", UDim2.fromOffset(6, 5), UDim2.new(1, -272, 0, 24), 4, true)
-	local function applySearch()
+	E._searchSeq = 0
+	local function applySearchNow()
+		E._searchSeq += 1
 		local txt = eUI.searchBox.Text or ""
 		if txt ~= E.Search then
 			E.Search = txt
 			E.RebuildFlat()
 		end
 	end
-	eUI.searchBox:GetPropertyChangedSignal("Text"):Connect(applySearch)
+	eUI.searchBox:GetPropertyChangedSignal("Text"):Connect(function()
+		local txt = eUI.searchBox.Text or ""
+		E._searchSeq += 1
+		local seq = E._searchSeq
+		if txt == "" then
+			E.Search = ""
+			E.RebuildFlat()
+			return
+		end
+		task.delay(0.24, function()
+			if UI.Unloaded or seq ~= E._searchSeq then return end
+			E.Search = txt
+			E.RebuildFlat()
+		end)
+	end)
 	eUI.searchBox.FocusLost:Connect(function()
-		E.Search = eUI.searchBox.Text or ""
-		E.RebuildFlat()
+		applySearchNow()
 	end)
 	eUI.pickBtn = App.MakeIconBtn(topBar, "PickBtn", "act_pick", "Pick", UDim2.new(1, -260, 0, 5), UDim2.fromOffset(54, 24), function()
 		if E.SetPickMode then E.SetPickMode(not E.PickMode) end
@@ -4372,6 +4441,10 @@ do
 		connectSafe(RunService.Heartbeat, function()
 			if not UI.Unloaded and E.DirtyTree and os.clock() - E.LastSync >= 0.35 then
 				E.DirtyTree = false; E.LastSync = os.clock()
+				if E.Search ~= "" then
+					E.SearchDirty = true
+					return
+				end
 				for _, nd in pairs(E.Nodes) do if nd.Expanded then nd.Loaded = false end end
 				E.RebuildFlat()
 			end
