@@ -2961,7 +2961,8 @@ do
 	local function buildMatcher(raw)
 		local q = tostring(raw or ""):gsub("^%s+", ""):gsub("%s+$", "")
 		if q == "" then return nil end
-		local clsF = q:match("^is:(%S+)$")
+
+		local clsF = q:match("^is:%s*(%S+)$")
 		if clsF then
 			local lc = clsF:lower()
 			return function(obj, _, cls)
@@ -2970,24 +2971,27 @@ do
 				return okI and r
 			end
 		end
-		local attrF = q:match("^attr:(%S+)$")
+		local attrF = q:match("^attr:%s*(.+)$")
 		if attrF then
+			attrF = attrF:gsub("%s+$", "")
 			return function(obj)
 				local okA, a = pcall(function() return obj:GetAttribute(attrF) end)
 				return okA and a ~= nil
 			end
 		end
-		local tagF = q:match("^tag:(%S+)$")
+		local tagF = q:match("^tag:%s*(.+)$")
 		if tagF and CollectionService then
+			tagF = tagF:gsub("%s+$", "")
+			local lt = tagF:lower()
 			return function(obj)
 				local okT, tags = pcall(function() return CollectionService:GetTags(obj) end)
 				if okT and type(tags) == "table" then
-					for _, t in ipairs(tags) do if t:lower() == tagF:lower() then return true end end
+					for _, t in ipairs(tags) do if tostring(t):lower() == lt then return true end end
 				end
 				return false
 			end
 		end
-		local pName, op, pVal = q:match("^prop:([^=<>]+)([=<>])(.*)$")
+		local pName, op, pVal = q:match("^prop:%s*([^=<>%s]+)%s*([=<>])%s*(.*)$")
 		if pName then
 			local numTarget, lv = tonumber(pVal), pVal:lower()
 			return function(obj)
@@ -2998,9 +3002,25 @@ do
 				return tostring(v):lower():find(lv, 1, true) ~= nil
 			end
 		end
+
 		local lq = q:lower()
-		return function(_, name, cls)
-			return name:lower():find(lq, 1, true) ~= nil or cls:lower():find(lq, 1, true) ~= nil
+		local isDigits = q:match("^%d%d%d%d%d+$") ~= nil
+		local tokens = {}
+		for tok in lq:gmatch("%S+") do tokens[#tokens + 1] = tok end
+		return function(obj, name, cls)
+			local hay = name:lower() .. " " .. cls:lower()
+			local allMatch = true
+			for i = 1, #tokens do
+				if not hay:find(tokens[i], 1, true) then allMatch = false; break end
+			end
+			if allMatch then return true end
+			if isDigits then
+				for _, idProp in ipairs({ "AnimationId", "SoundId", "MeshId", "TextureID", "Image" }) do
+					local okP, pv = pcall(function() return obj[idProp] end)
+					if okP and type(pv) == "string" and pv:find(q, 1, true) then return true end
+				end
+			end
+			return false
 		end
 	end
 
@@ -3042,20 +3062,96 @@ do
 
 	function E.RebuildFlat()
 		table.clear(E.FlatTree)
+		local queryChanged = (E._lastSearch ~= E.Search)
+		E._lastSearch = E.Search
 		local matcher = buildMatcher(E.Search)
 		if matcher then
-			local visited = 0
-			local function scan(obj, depth)
-				if visited >= 3000 or #E.FlatTree >= 250 then return end
-				visited += 1
-				local nm, cls = tostring(safeProp(obj, "Name", "")), tostring(safeProp(obj, "ClassName", ""))
-				if matcher(obj, nm, cls) then table.insert(E.FlatTree, makeNode(obj, math.min(depth, 4))) end
-				for _, ch in ipairs(safeChildren(obj)) do scan(ch, depth + 1) end
+			local MAX_TOTAL, MAX_PER_SVC, MAX_SCAN_PER_SVC = 400, 100, 60000
+			local ownGuis = {}
+			if App.Window and App.Window.Gui then ownGuis[#ownGuis + 1] = App.Window.Gui end
+			if App.SpyDock and App.SpyDock.Gui then ownGuis[#ownGuis + 1] = App.SpyDock.Gui end
+			if App.ExpTools and App.ExpTools.Gui then ownGuis[#ownGuis + 1] = App.ExpTools.Gui end
+
+			local function isOwnUi(obj)
+				for i = 1, #ownGuis do
+					local g = ownGuis[i]
+					if App.SameInst(obj, g) then return true end
+					local okD, d = pcall(function() return obj:IsDescendantOf(g) end)
+					if okD and d then return true end
+				end
+				return false
 			end
+
+			local seenHit = {}
+			local function tryAdd(obj, perSvc)
+				if #E.FlatTree >= MAX_TOTAL or perSvc >= MAX_PER_SVC then return perSvc end
+				if not obj or seenHit[obj] then return perSvc end
+				if isOwnUi(obj) then return perSvc end
+				local okN, nm = pcall(function() return obj.Name end)
+				local okC, cls = pcall(function() return obj.ClassName end)
+				nm = okN and tostring(nm) or ""
+				cls = okC and tostring(cls) or ""
+				if nm == "" and cls == "" then return perSvc end
+				if matcher(obj, nm, cls) then
+					seenHit[obj] = true
+					E.FlatTree[#E.FlatTree + 1] = {
+						Obj = obj, Name = nm, Class = cls, Depth = 0,
+						Expanded = false, Loaded = true, Children = {}, ChildCount = 0,
+						IsSearchHit = true,
+					}
+					return perSvc + 1
+				end
+				return perSvc
+			end
+
+			local normalRoots, coreRoots = {}, {}
 			for _, rn in ipairs(E.RootNodes) do
-				if not rn.IsNilRoot and rn.Obj then scan(rn.Obj, 0) end
+				if not rn.IsNilRoot and rn.Obj then
+					local rc = tostring(safeProp(rn.Obj, "ClassName", ""))
+					if rc == "CoreGui" then coreRoots[#coreRoots + 1] = rn
+					else normalRoots[#normalRoots + 1] = rn end
+				end
 			end
-			if E.OnTreeChanged then E.OnTreeChanged() end
+			local orderedRoots = {}
+			for _, rn in ipairs(normalRoots) do orderedRoots[#orderedRoots + 1] = rn end
+			for _, rn in ipairs(coreRoots) do orderedRoots[#orderedRoots + 1] = rn end
+
+			for _, rn in ipairs(orderedRoots) do
+				if #E.FlatTree >= MAX_TOTAL then break end
+				local root = rn.Obj
+				local perSvc = tryAdd(root, 0)
+				local okDesc, desc = pcall(function() return root:GetDescendants() end)
+				if okDesc and type(desc) == "table" then
+					local limit = math.min(#desc, MAX_SCAN_PER_SVC)
+					for i = 1, limit do
+						if #E.FlatTree >= MAX_TOTAL or perSvc >= MAX_PER_SVC then break end
+						perSvc = tryAdd(desc[i], perSvc)
+					end
+				else
+					local visited = 0
+					local function fallbackScan(obj)
+						if visited >= 6000 or #E.FlatTree >= MAX_TOTAL or perSvc >= MAX_PER_SVC then return end
+						visited += 1
+						perSvc = tryAdd(obj, perSvc)
+						for _, ch in ipairs(safeChildren(obj)) do fallbackScan(ch) end
+					end
+					for _, ch in ipairs(safeChildren(root)) do fallbackScan(ch) end
+				end
+			end
+
+			if E.ShowNil and App.Cap.getNil and #E.FlatTree < MAX_TOTAL then
+				local okN, list = pcall(App.Cap.getNil)
+				if okN and type(list) == "table" then
+					local perNil = 0
+					for i = 1, math.min(#list, 1000) do
+						if #E.FlatTree >= MAX_TOTAL or perNil >= MAX_PER_SVC then break end
+						local obj = list[i]
+						if typeof(obj) == "Instance" then perNil = tryAdd(obj, perNil) end
+					end
+				end
+			end
+
+			if E.OnTreeChanged then E.OnTreeChanged(queryChanged) end
 			return
 		end
 		local function walk(node, depth)
@@ -3069,7 +3165,7 @@ do
 		for _, rn in ipairs(E.RootNodes) do
 			if not rn.IsNilRoot or E.ShowNil then walk(rn, 0) end
 		end
-		if E.OnTreeChanged then E.OnTreeChanged() end
+		if E.OnTreeChanged then E.OnTreeChanged(queryChanged) end
 	end
 
 	function E.LoadFullAPIDump()
@@ -3223,7 +3319,15 @@ do
 	})
 	local topBar = eUI.dock.Toolbar.Body
 	eUI.searchBox = App.MakeBox(topBar, "Search name, is:Part, prop:X<1, attr:K, tag:T", UDim2.fromOffset(6, 5), UDim2.new(1, -272, 0, 24), 4, true)
-	eUI.searchBox:GetPropertyChangedSignal("Text"):Connect(function()
+	local function applySearch()
+		local txt = eUI.searchBox.Text or ""
+		if txt ~= E.Search then
+			E.Search = txt
+			E.RebuildFlat()
+		end
+	end
+	eUI.searchBox:GetPropertyChangedSignal("Text"):Connect(applySearch)
+	eUI.searchBox.FocusLost:Connect(function()
 		E.Search = eUI.searchBox.Text or ""
 		E.RebuildFlat()
 	end)
@@ -3455,10 +3559,17 @@ do
 		E.Pool[i] = slot
 	end
 
-	local function renderVisibleTree()
+	local function renderVisibleTree(resetScroll)
 		local total = #E.FlatTree
-		treeScroll.CanvasSize = UDim2.fromOffset(0, total * ROW_H)
-		local topIdx = math.max(1, math.floor((treeScroll.CanvasPosition.Y or 0) / ROW_H) + 1)
+		if resetScroll then treeScroll.CanvasPosition = Vector2.new(0, 0) end
+		local canvasH = total * ROW_H
+		treeScroll.CanvasSize = UDim2.fromOffset(0, canvasH)
+		local curY = treeScroll.CanvasPosition.Y or 0
+		if curY > 0 and curY >= canvasH then
+			curY = 0
+			treeScroll.CanvasPosition = Vector2.new(0, 0)
+		end
+		local topIdx = math.max(1, math.min(math.max(1, total), math.floor(curY / ROW_H) + 1))
 		for i = 1, POOL_N do
 			local slot = E.Pool[i]
 			local dataIdx = topIdx + i - 1
@@ -3495,9 +3606,16 @@ do
 				slot.Row.Visible = false
 			end
 		end
+		if eUI.emptySearchLbl then
+			local empty = (total == 0 and tostring(E.Search or ""):gsub("%s+", "") ~= "")
+			eUI.emptySearchLbl.Visible = empty
+			if empty then eUI.emptySearchLbl.Text = ('No matches for "%s"'):format(tostring(E.Search)) end
+		end
 	end
+	eUI.emptySearchLbl = App.MakeLabel(treePane, "", 11, Enum.Font.Gotham, true, UDim2.fromOffset(12, 16), UDim2.new(1, -24, 0, 24), Enum.TextXAlignment.Center, 5)
+	eUI.emptySearchLbl.Visible = false
 	E.OnTreeChanged = renderVisibleTree
-	treeScroll:GetPropertyChangedSignal("CanvasPosition"):Connect(renderVisibleTree)
+	treeScroll:GetPropertyChangedSignal("CanvasPosition"):Connect(function() renderVisibleTree(false) end)
 
 	eUI.dock.Inspector = App.SpyDock.Register({
 		id = "ExpInspector", title = "Instance Inspector", icon = "act_code", tab = App.Tabs.Explorer,
