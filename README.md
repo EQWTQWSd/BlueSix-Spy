@@ -24,7 +24,6 @@ local BlueSixSpy = loadstring(game:HttpGet("https://raw.githubusercontent.com/EQ
   - **3D Click-to-Select (`Pick`)**: raycast hover highlight + click any 3D object (`Shift` selects parent `Model`, `Ctrl` multi-picks, `RMB`/`Esc` cancels)
   - **Multi-Selection (`Ctrl+Click` / `Shift+Click`)**: multi-object 3D highlight & batch property editing (shows `—` on conflicting values)
   - **Right-Click Context Menu & Shortcuts**: `Copy (Ctrl+C)`, `Cut (Ctrl+X)`, `Paste Into (Ctrl+V)`, `Duplicate (Ctrl+D)`, `Rename (F2)`, `Group (Ctrl+G)`, `Ungroup (Ctrl+U)`, `Clear Children`, `Delete (Del)`
-  - **SaveInstance (`.rbxlx` / `.rbxm`)**: save full place or selected Model/Instance via `saveinstance()`
   - Advanced search (`name`, `is:Class`, `prop:X<1`, `attr:Key`, `tag:Tag`), breadcrumb bar, `Me` / `Char` quick-jumps, and 3D `Highlight` toggle
   - 5 Inspector sub-tabs: `Props` (categorized, expandable `Vector3`/`CFrame`/`UDim2`/`Color3` sub-props, interactive **ColorPicker** popup, searchable **Enum Dropdown**, `API` dump loader, `Hidden` toggle, `Instance` jumps) | `Attrs` (typed attributes + `CollectionService` tags add/remove) | `Events` (`getconnections` + children breakdown) | `Script` (stats + `Require`) | `Actions` (2-column grid)
 - **Live Scanner**

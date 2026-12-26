@@ -167,7 +167,6 @@ do
 		isFolder      = pickFn({ "isfolder" }),
 		makeFolder    = pickFn({ "makefolder" }),
 		compareInstances = pickFn({ "compareinstances" }),
-		saveInstance  = pickFn({ "saveinstance", "saveplace", "synsaveinstance" }),
 		request       = pickFn({ "request", "http_request" }, "syn", "request") or pickFn({}, "http", "request"),
 	}
 
@@ -4236,8 +4235,6 @@ do
 			{ "act_trash", "Clear Children", function() if E.ClearChildrenSelected then E.ClearChildrenSelected() end end },
 			{ "cls_part", "Insert Part", function() pcall(function() local pt = Instance.new("Part"); pt.Anchored = true; pt.Parent = obj end); E.RebuildFlat() end },
 			{ "cls_folder", "Insert Folder", function() pcall(function() local fd = Instance.new("Folder"); fd.Parent = obj end); E.RebuildFlat() end },
-			{ "act_save", "Save Instance", function() if E.SaveInstance then E.SaveInstance(obj) end end },
-			{ "act_save", "Save Place", function() if E.SaveInstance then E.SaveInstance(game) end end },
 			{ "act_copy", "Dump Summary", function() local kids = safeChildren(obj); App.CopyText(("-- %s [%s]\n-- Path: %s\n-- Children: %d"):format(eUI.iTitle.Text, cls, Ser.InstanceToPath(obj), #kids), "Summary") end },
 			{ "act_trash", "Delete", function() if E.DeleteSelected then E.DeleteSelected() end end, Color3.fromRGB(248, 113, 113) },
 		}
@@ -4633,32 +4630,6 @@ do
 		return n
 	end
 
-	function E.SaveInstance(targetObj)
-		if not App.Cap.saveInstance then
-			UI:Notify({ Title = "SaveInstance", Content = "Executor lacks saveinstance()", Duration = 3 })
-			return false
-		end
-		local isPlace = (targetObj == nil or App.SameInst(targetObj, game))
-		local baseName = isPlace
-			and ("BlueSixSpy_Place_" .. tostring(safeProp(game, "PlaceId", 0)) .. ".rbxlx")
-			or ("BlueSixSpy_" .. tostring(safeProp(targetObj, "Name", "Instance")):gsub("[^%w_%-]", "_") .. ".rbxm")
-		UI:Notify({ Title = "SaveInstance", Content = "Saving " .. baseName .. "...", Duration = 2.5 })
-		local ok, err
-		if isPlace then
-			ok, err = pcall(App.Cap.saveInstance, { FilePath = baseName, noscripts = false })
-			if not ok then ok, err = pcall(App.Cap.saveInstance, game, baseName) end
-		else
-			ok, err = pcall(App.Cap.saveInstance, { Object = targetObj, FilePath = baseName, noscripts = false })
-			if not ok then ok, err = pcall(App.Cap.saveInstance, targetObj, { FilePath = baseName }) end
-		end
-		UI:Notify({
-			Title = ok and "SaveInstance Done" or "SaveInstance Failed",
-			Content = ok and baseName or tostring(err),
-			Duration = 3,
-		})
-		return ok
-	end
-
 	function Tools.OpenRenameModal(objs)
 		local list = (type(objs) == "table" and #objs > 0) and objs or E.GetSelection()
 		if #list == 0 then return end
@@ -4895,7 +4866,6 @@ do
 				App.CopyText(table.concat(lines, "\n"), (#list) .. " Animation ID(s)")
 			end, Color3.fromRGB(251, 113, 133) }
 		end
-		items[#items + 1] = { "act_save", "Save Instance (.rbxm)", function() E.SaveInstance(obj) end }
 		items[#items + 1] = { "act_trash", "Delete (Del)", function() E.DeleteSelected() end, Color3.fromRGB(248, 113, 113) }
 
 		local h = math.min(340, #items * 26 + 14)
@@ -5254,9 +5224,6 @@ do
 	end })
 	ExpSec:AddButton({ Name = "Load full Roblox API Dump", Description = "Fetches Mini-API-Dump.json", Callback = function()
 		task.spawn(function() E.LoadFullAPIDump() end)
-	end })
-	ExpSec:AddButton({ Name = "Save current place (.rbxlx)", Description = "Requires executor saveinstance()", Callback = function()
-		task.spawn(function() if E.SaveInstance then E.SaveInstance(game) end end)
 	end })
 
 	local Look = Tabs.Settings:AddSection({ Name = "Appearance", Side = "Right" })
