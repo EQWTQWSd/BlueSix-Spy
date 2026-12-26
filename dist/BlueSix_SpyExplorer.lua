@@ -4391,7 +4391,7 @@ do
 	popGui.IgnoreGuiInset = true
 	popGui.ResetOnSpawn = false
 	popGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-	popGui.DisplayOrder = 9800
+	popGui.DisplayOrder = 10500
 	local gParent = (App.Window and App.Window.Gui and App.Window.Gui.Parent) or Service("CoreGui") or (LocalPlayer and LocalPlayer:FindFirstChildOfClass("PlayerGui"))
 	pcall(function() popGui.Parent = gParent end)
 
