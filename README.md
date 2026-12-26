@@ -20,7 +20,7 @@ local BlueSixSpy = loadstring(game:HttpGet("https://raw.githubusercontent.com/EQ
   - 5 Inspector sub-tabs: `Script` | `Args` (interactive tree with nested table expand & `Instance` jump) | `Hook` | `Caller` (stack, constants, upvalues, `Decompile`) | `Info`
 - **Workspace Explorer v4 (Dex-Grade)**
   - Deduplicated root services with `compareinstances` support
-  - Virtualized 30-row hierarchy tree with **55 embedded monochrome icons**, child counts, disclosure icons, hover & double-click expand
+  - Virtualized 30-row hierarchy tree with **56 embedded monochrome icons**, child counts, disclosure icons, hover & double-click expand
   - **3D Click-to-Select (`Pick`)**: raycast hover highlight + click any 3D object (`Shift` selects parent `Model`, `Ctrl` multi-picks, `RMB`/`Esc` cancels)
   - **Multi-Selection (`Ctrl+Click` / `Shift+Click`)**: multi-object 3D highlight & batch property editing (shows `—` on conflicting values)
   - **Right-Click Context Menu & Shortcuts**: `Copy (Ctrl+C)`, `Cut (Ctrl+X)`, `Paste Into (Ctrl+V)`, `Duplicate (Ctrl+D)`, `Rename (F2)`, `Group (Ctrl+G)`, `Ungroup (Ctrl+U)`, `Clear Children`, `Delete (Del)`
