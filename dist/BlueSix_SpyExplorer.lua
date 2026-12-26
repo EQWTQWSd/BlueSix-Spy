@@ -5336,15 +5336,24 @@ do
 			return Vector2.new(1280, 720)
 		end
 
+		local function getGuiSpace()
+			local par = winMain.Parent
+			if par and par.AbsoluteSize and par.AbsoluteSize.X > 100 and par.AbsoluteSize.Y > 100 then
+				return par.AbsoluteSize
+			end
+			return getViewport()
+		end
+
 		local function applyBaseSize(w, h, topLeft)
-			local vp = getViewport()
+			local vp = getGuiSpace()
 			local maxW = math.max(MIN_SIZE.X, vp.X - (topLeft and topLeft.X or 0) - 8)
 			local maxH = math.max(MIN_SIZE.Y, vp.Y - (topLeft and topLeft.Y or 0) - 8)
 			local nw = math.clamp(w, MIN_SIZE.X, maxW)
 			local nh = math.clamp(h, MIN_SIZE.Y, maxH)
 			winMain.Size = UDim2.fromOffset(nw, nh)
 			if topLeft then
-				winMain.Position = UDim2.fromOffset(topLeft.X + nw * 0.5, topLeft.Y + nh * 0.5)
+				local anc = winMain.AnchorPoint or Vector2.new(0.5, 0.5)
+				winMain.Position = UDim2.fromOffset(topLeft.X + nw * anc.X, topLeft.Y + nh * anc.Y)
 			end
 			win.Size = Vector2.new(nw, nh)
 			local wsH = math.max(380, nh - 140)
@@ -5360,17 +5369,18 @@ do
 			if inp.UserInputType ~= Enum.UserInputType.MouseButton1 and inp.UserInputType ~= Enum.UserInputType.Touch then return end
 			resizing = true
 			startPos = inp.Position
-			local curSz = winMain.AbsoluteSize
-			local szX = (curSz and curSz.X > 0) and curSz.X or (winMain.Size.X.Offset > 0 and winMain.Size.X.Offset or 920)
-			local szY = (curSz and curSz.Y > 0) and curSz.Y or (winMain.Size.Y.Offset > 0 and winMain.Size.Y.Offset or 584)
+			local pSz = getGuiSpace()
+			local sz = winMain.Size
+			local szX = sz.X.Scale * pSz.X + sz.X.Offset
+			local szY = sz.Y.Scale * pSz.Y + sz.Y.Offset
+			if szX <= 0 then szX = 920 end
+			if szY <= 0 then szY = 584 end
+			local pos = winMain.Position
+			local cx = pos.X.Scale * pSz.X + pos.X.Offset
+			local cy = pos.Y.Scale * pSz.Y + pos.Y.Offset
+			local anc = winMain.AnchorPoint or Vector2.new(0.5, 0.5)
 			startSize = Vector2.new(szX, szY)
-			local ap = winMain.AbsolutePosition
-			if ap and curSz and curSz.X > 0 then
-				topLeft = Vector2.new(ap.X, ap.Y)
-			else
-				local vp = getViewport()
-				topLeft = Vector2.new(vp.X * 0.5 - szX * 0.5, vp.Y * 0.5 - szY * 0.5)
-			end
+			topLeft = Vector2.new(cx - szX * anc.X, cy - szY * anc.Y)
 			if TweenService then
 				pcall(function() TweenService:Create(rScale, TweenInfo.new(0.10, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Scale = 0.88 }):Play() end)
 			end
